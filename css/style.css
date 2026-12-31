@@ -1,0 +1,4415 @@
+/* ==========================================================================
+   SEN DIAGNOSTICS - HOSPITAL & DIAGNOSTIC 3D PLATFORM
+   Design Aesthetic: Medical White & Light Black / Charcoal Theme
+   Accents: Mockup Cerulean Blue (#157CBF / #106399), Clean Charcoal (#111827, #1F2937),
+            Verified Emerald (#059669)
+   3D Architecture: Real 3D Flip-Flop Cards, Perspective Tilt, Ambient Depth
+   ========================================================================== */
+
+/* ── DESIGN TOKENS (MOCKUP DEEP NAVY #102C58 + CERULEAN BLUE #157CBF PALETTE) ── */
+:root {
+  /* Crisp White & Ice Sky Bases */
+  --bg-pure-white: #FFFFFF;
+  --bg-light-gray: #F4F8FF;
+  --bg-slate-gray: #E6F2FA;
+  --bg-warm-tint: #F8FBFF;
+
+  /* Deep Oxford Navy (Mockup Header & Heading Ink) */
+  --bg-sen-navy: #102C58;
+  --bg-sen-navy-dark: #0A1E3E;
+  --bg-charcoal: #0B2246;
+  --bg-charcoal-dark: #0D2448;
+  --bg-charcoal-card: #163A70;
+
+  /* Primary Cerulean Blue & Ice Sky Highlights */
+  --color-sen-orange: #157CBF;
+  --color-sen-orange-hover: #106399;
+  --color-sen-orange-dark: #0D5280;
+  --color-sen-orange-light: #DFF2FD;
+  --color-sen-orange-glow: rgba(21, 124, 191, 0.35);
+
+  --color-hospital-blue: #157CBF;
+  --color-hospital-blue-dark: #106399;
+  --color-hospital-blue-light: #DFF2FD;
+
+  --color-verified-green: #059669;
+  --color-verified-green-light: #D1FAE5;
+
+  /* High Contrast Clinical Typography */
+  --text-charcoal-dark: #102C58;
+  --text-charcoal-body: #334155;
+  --text-charcoal-muted: #64748B;
+  --text-on-dark: #F8FAFC;
+  --text-on-dark-muted: #CBD5E1;
+
+  /* Borders & Shadows */
+  --border-light: #E2E8F0;
+  --border-dark: #374151;
+  --border-orange: rgba(21, 124, 191, 0.45);
+  --border-blue: rgba(21, 124, 191, 0.35);
+
+  --shadow-subtle: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-hospital: 0 10px 25px -5px rgba(12, 35, 64, 0.08), 0 8px 10px -6px rgba(12, 35, 64, 0.04);
+  --shadow-3d-card: 0 20px 40px -15px rgba(12, 35, 64, 0.12), 0 0 0 1px rgba(226, 232, 240, 0.8);
+  --shadow-3d-hover: 0 25px 50px -12px rgba(21, 124, 191, 0.25), 0 0 0 1px rgba(21, 124, 191, 0.45);
+  --shadow-orange-glow: 0 12px 30px rgba(21, 124, 191, 0.35);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-smooth: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-flip: 0.65s cubic-bezier(0.34, 1.25, 0.64, 1);
+}
+
+/* Base Reset & Medical Clean Typography */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-light-gray);
+  color: var(--text-charcoal-body);
+  line-height: 1.6;
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-overflow-scrolling: touch;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  color: var(--text-charcoal-dark);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--color-hospital-blue);
+  text-decoration: none;
+  transition: var(--t-fast);
+}
+
+a:hover {
+  color: var(--color-hospital-blue-dark);
+}
+
+/* ==========================================================================
+   Top Clinical Header Bar & Sticky Oxford Navy Navbar (#102C58)
+   ========================================================================== */
+.top-clinical-bar,
+.clinical-topbar {
+  background: #0B2246 !important;
+  color: #F1F5F9;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-size: 0.78rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.22) !important;
+}
+
+.top-bar-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.75rem;
+}
+
+.top-bar-item {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  color: #F1F5F9;
+  font-weight: 500;
+  transition: var(--transition-fast);
+}
+
+.top-bar-item:hover {
+  color: #FFFFFF;
+}
+
+.top-bar-item i {
+  color: #38BDF8;
+}
+
+/* Main Sticky Navbar: Mockup Deep Oxford Navy (#102C58) */
+.hospital-nav,
+.navbar-sticky-glass {
+  position: sticky !important;
+  top: 0;
+  z-index: 1000;
+  background: rgba(16, 44, 88, 0.98) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 2px solid #157CBF !important;
+  box-shadow: 0 6px 24px rgba(16, 44, 88, 0.22);
+  transition: var(--transition-fast);
+}
+
+.hospital-nav .hospital-brand-logo,
+.navbar-sticky-glass .hospital-brand-logo {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.hospital-nav #mobile-nav-toggle,
+.navbar-sticky-glass #mobile-menu-btn {
+  color: #FFFFFF !important;
+}
+
+.hospital-nav #mobile-nav-toggle:hover,
+.navbar-sticky-glass #mobile-menu-btn:hover {
+  color: #38BDF8 !important;
+}
+
+.main-header.scrolled {
+  box-shadow: 0 6px 28px rgba(16, 44, 88, 0.28);
+}
+
+.nav-container-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 1.5rem;
+  max-width: 1320px;
+  margin: 0 auto;
+  gap: 1rem;
+}
+
+/* Logo */
+.hospital-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-decoration: none;
+}
+
+.brand-icon-box {
+  width: 44px;
+  height: 44px;
+  background: #102C58;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #38BDF8;
+  font-size: 1.35rem;
+  box-shadow: 0 4px 10px rgba(16, 44, 88, 0.2);
+}
+
+.brand-title-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-main-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.brand-main-title span {
+  color: #38BDF8;
+}
+
+.brand-sub-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #BAE6FD;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Nav links */
+.nav-links-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  list-style: none;
+}
+
+.nav-link-btn,
+.navbar-sticky-glass nav a {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: #F1F5F9 !important;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.01em;
+  padding: 0.42rem 0;
+  position: relative;
+  white-space: nowrap;
+  transition: var(--transition-fast);
+}
+
+.nav-link-btn:hover,
+.nav-link-btn.active,
+.navbar-sticky-glass nav a:hover,
+.navbar-sticky-glass nav a.font-bold {
+  color: #FFFFFF !important;
+  font-weight: 700;
+}
+
+.nav-link-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  background: #38BDF8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.55);
+  border-radius: 2px;
+}
+
+#mobile-menu-drawer a {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: #102C58;
+  font-weight: 600;
+  font-size: 0.94rem;
+  border-radius: 8px;
+  padding: 0.45rem 0.65rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#mobile-menu-drawer a:hover {
+  background-color: #F0F9FF;
+  color: #157CBF;
+}
+
+#mobile-menu-drawer a.text-sky-600 {
+  background-color: #EFF6FF;
+  color: #157CBF !important;
+  font-weight: 700;
+}
+
+header .btn-hospital-primary,
+header .btn-hospital-orange {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 0.01em;
+  border-color: rgba(125, 211, 252, 0.65);
+  box-shadow: 0 4px 14px rgba(10, 30, 62, 0.35);
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.navbar-sticky-glass nav a.border-b-2 {
+  border-color: #38BDF8 !important;
+}
+
+/* ==========================================================================
+   Buttons (Authentic Sen Orange, Navy & White with iOS Touch Optimization)
+   ========================================================================== */
+.btn-hospital-primary,
+.btn-hospital-orange,
+.btn-main {
+  background: #157CBF;
+  color: #FFFFFF !important;
+  font-weight: 700;
+  padding: 0.75rem 1.65rem;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+  box-shadow: 0 6px 20px rgba(21, 124, 191, 0.32);
+  border: 1.5px solid #157CBF;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.btn-hospital-primary:hover,
+.btn-hospital-orange:hover,
+.btn-main:hover {
+  background: #106399;
+  border-color: #106399;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(21, 124, 191, 0.42);
+}
+
+.btn-hospital-primary:active,
+.btn-hospital-orange:active,
+.btn-main:active {
+  transform: translateY(1px);
+  box-shadow: 0 3px 10px rgba(21, 124, 191, 0.3);
+}
+
+/* Clinical Secondary Cerulean Button */
+.btn-hospital-dark {
+  background: #157CBF;
+  color: #FFFFFF !important;
+  font-weight: 700;
+  padding: 0.75rem 1.65rem;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+  box-shadow: 0 6px 20px rgba(21, 124, 191, 0.32);
+  border: 1.5px solid #157CBF;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.btn-hospital-dark:hover {
+  background: #106399;
+  border-color: #106399;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(21, 124, 191, 0.42);
+}
+
+.btn-hospital-outline {
+  background: #FFFFFF;
+  color: #157CBF !important;
+  font-weight: 700;
+  padding: 0.75rem 1.65rem;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1.5px solid #157CBF;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-subtle);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.btn-hospital-outline:hover {
+  background: #157CBF;
+  border-color: #157CBF;
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(21, 124, 191, 0.28);
+}
+
+/* ==========================================================================
+   Hero Typewriter Effect (Dynamic Clinical Titles with Blinking Caret)
+   ========================================================================== */
+#hero-headline-prefix {
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+#hero-typewriter {
+  color: #38BDF8;
+  transition: color 0.3s ease;
+  position: relative;
+  display: inline-block;
+  min-width: 1ch;
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  color: #38BDF8;
+  font-weight: 300;
+  margin-left: 2px;
+  animation: typewriter-blink 0.9s step-end infinite;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@keyframes typewriter-blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   3D HEALTH PACKAGE CARDS & SCROLLABLE CHECKLIST SLIDER
+   ========================================================================== */
+.flip-card-3d-wrap {
+  perspective: 1400px;
+  -webkit-perspective: 1400px;
+  height: 410px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
+  position: relative;
+}
+
+.flip-card-3d-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-transition: -webkit-transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.flip-card-3d-wrap.flipped .flip-card-3d-inner {
+  transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
+}
+
+/* Settled State: Flattens 3D layer once flip completes so native wheel, touch & scrollbar work everywhere */
+.flip-card-3d-wrap.flipped.is-settled .flip-card-3d-inner {
+  transition: none !important;
+  -webkit-transition: none !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+  transform-style: flat !important;
+  -webkit-transform-style: flat !important;
+}
+
+.flip-card-3d-wrap.flipped.is-settled .flip-card-3d-front {
+  display: none !important;
+}
+
+.flip-card-3d-wrap.flipped.is-settled .flip-card-3d-back {
+  transform: none !important;
+  -webkit-transform: none !important;
+  z-index: 20 !important;
+  pointer-events: auto !important;
+}
+
+.flip-card-3d-wrap.flipped .flip-card-3d-front {
+  pointer-events: none;
+}
+
+.flip-card-3d-wrap.flipped .flip-card-3d-back {
+  pointer-events: auto;
+}
+
+.flip-card-3d-wrap:not(.flipped) .flip-card-3d-front {
+  pointer-events: auto;
+}
+
+.flip-card-3d-wrap:not(.flipped) .flip-card-3d-back {
+  pointer-events: none;
+}
+
+.flip-card-3d-front,
+.flip-card-3d-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+  border-radius: var(--radius-lg);
+  padding: 1.15rem 1.25rem !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start !important;
+  overflow: hidden;
+}
+
+/* Front Face: Crisp Hospital White (no layout shift on hover) */
+.flip-card-3d-front {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-light);
+  box-shadow: 0 10px 25px -5px rgba(12, 35, 64, 0.08), 0 8px 10px -6px rgba(12, 35, 64, 0.04);
+  transform: rotateY(0deg);
+  -webkit-transform: rotateY(0deg);
+  transition: border-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.flip-card-3d-wrap:not(.flipped):hover .flip-card-3d-front {
+  border-color: #157CBF;
+  box-shadow: 0 20px 38px -12px rgba(21, 124, 191, 0.22), 0 10px 20px -8px rgba(12, 35, 64, 0.08);
+}
+
+/* Corner fold / flip badge permanently hidden */
+.flip-corner-fold,
+.flip-flop-indicator {
+  display: none !important;
+}
+
+/* Back Face: Clinical Midnight Slate with Cerulean Glow */
+.flip-card-3d-back {
+  background: linear-gradient(155deg, #0C2340 0%, #0F172A 65%, #091526 100%);
+  color: #F8FAFC;
+  border: 1.5px solid rgba(56, 189, 248, 0.38);
+  box-shadow: 0 25px 45px -12px rgba(12, 35, 64, 0.45);
+  transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
+  cursor: pointer;
+}
+
+.card-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.45rem;
+}
+
+.badge-clinical {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-pill);
+}
+
+.badge-clinical.badge-wellness {
+  background: #E8F5E9;
+  color: #166534;
+  border: 1px solid #BBF7D0;
+}
+
+.badge-clinical.badge-cardiac {
+  background: #FEE2E2;
+  color: #991B1B;
+  border: 1px solid #FECACA;
+}
+
+.badge-clinical.badge-diabetes {
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+}
+
+.badge-clinical.badge-women {
+  background: #FCE7F3;
+  color: #9D174D;
+  border: 1px solid #FBCFE8;
+}
+
+.badge-clinical.badge-surgery {
+  background: #E0F2FE;
+  color: #0369A1;
+  border: 1px solid #BAE6FD;
+}
+
+.flip-flop-indicator {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #157CBF;
+  background: #DFF2FD;
+  border: 1px solid rgba(21, 124, 191, 0.35);
+  padding: 0.32rem 0.8rem;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 3px rgba(21, 124, 191, 0.12);
+  animation: flip-chip-pulse 3s infinite;
+}
+
+@keyframes flip-chip-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(21, 124, 191, 0.35);
+  }
+
+  50% {
+    box-shadow: 0 0 0 5px rgba(21, 124, 191, 0);
+  }
+}
+
+.flip-flop-indicator:hover {
+  background: #157CBF;
+  color: #FFFFFF !important;
+  border-color: #157CBF;
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(21, 124, 191, 0.35);
+}
+
+.flip-flop-indicator i {
+  transition: transform 0.4s ease;
+}
+
+.flip-card-3d-wrap:hover .flip-flop-indicator i {
+  transform: rotate(180deg);
+}
+
+.flip-card-3d-front > div:first-child {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-package-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0C2340;
+  margin-bottom: 0.35rem;
+  line-height: 1.25;
+  min-height: 2.88rem;
+}
+
+.card-package-description {
+  font-size: 0.8rem;
+  color: #4B5563;
+  line-height: 1.4;
+  margin-bottom: 0.65rem;
+  min-height: 2.25rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-specs-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  padding: 0.5rem 0.6rem;
+  border-radius: var(--radius-sm);
+  margin-top: auto;
+  margin-bottom: 0.65rem;
+}
+
+.spec-strip-box {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.spec-strip-box span.lbl {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.spec-strip-box span.val {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0F172A;
+  margin-top: 0.1rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.85rem;
+  margin-top: auto !important;
+}
+
+.price-text-large {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #157CBF;
+  line-height: 1;
+}
+
+.btn-trigger-flip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #157CBF;
+  color: #FFFFFF !important;
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid #157CBF;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(21, 124, 191, 0.28);
+}
+
+.btn-trigger-flip:hover {
+  background: #106399;
+  border-color: #106399;
+  color: #FFFFFF !important;
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 18px rgba(21, 124, 191, 0.42);
+}
+
+.btn-trigger-flip:active {
+  transform: scale(0.96);
+}
+
+.btn-trigger-flip i {
+  transition: transform 0.3s ease;
+}
+
+.btn-trigger-flip:hover i {
+  transform: translateX(3px) rotate(180deg);
+}
+
+.btn-flip-back {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(21, 124, 191, 0.65);
+  color: #FFFFFF;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.52rem 0.95rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  touch-action: manipulation;
+}
+
+.btn-flip-back:hover {
+  background: #157CBF;
+  border-color: #157CBF;
+  color: #FFFFFF;
+  transform: scale(1.05);
+  box-shadow: 0 4px 14px rgba(21, 124, 191, 0.42);
+}
+
+.btn-flip-back:active {
+  transform: scale(0.95);
+}
+
+.btn-flip-back i {
+  transition: transform 0.4s ease;
+}
+
+.btn-flip-back:hover i {
+  transform: rotate(-180deg);
+}
+
+/* Back Face Header & Items */
+.back-face-header {
+  background: linear-gradient(135deg, rgba(21, 124, 191, 0.28) 0%, rgba(15, 23, 42, 0.65) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.back-face-header h4 {
+  color: #FFFFFF;
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 0.12rem;
+  line-height: 1.25;
+}
+
+.back-face-header span {
+  font-size: 0.72rem;
+  color: #38BDF8;
+  font-weight: 600;
+}
+
+.back-test-scroll-area {
+  flex: 1 1 0%;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: #38BDF8 rgba(255, 255, 255, 0.14);
+  padding-right: 0.5rem;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.back-test-scroll-area::-webkit-scrollbar {
+  width: 6px;
+  display: block;
+}
+
+.back-test-scroll-area::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+}
+
+.back-test-scroll-area::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #38BDF8 0%, #157CBF 100%);
+  border-radius: 9999px;
+}
+
+.back-test-scroll-area::-webkit-scrollbar-thumb:hover {
+  background: #7DD3FC;
+}
+
+.back-scroll-slider-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.6rem;
+  margin-bottom: 0.45rem;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #E0F2FE;
+  font-size: 0.7rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.back-scroll-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: #157CBF;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 9999px;
+  padding: 0.22rem 0.6rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.18s ease;
+}
+
+.back-scroll-step-btn:hover {
+  background: #106399;
+}
+
+.back-details-range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  min-width: 60px;
+  height: 5px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.2);
+  outline: none;
+  cursor: pointer;
+  margin: 0;
+  touch-action: pan-x;
+}
+
+.back-details-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #38BDF8;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  cursor: grab;
+  transition: transform 0.15s ease;
+}
+
+.back-details-range-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.back-details-range-slider::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #38BDF8;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  cursor: grab;
+}
+
+.back-scroll-pct {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #38BDF8;
+  min-width: 2.1rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.back-test-items-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0;
+  margin: 0;
+}
+
+.back-test-group {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 0.75rem;
+  padding: 0.55rem 0.7rem;
+  margin-bottom: 0.6rem;
+}
+
+.back-test-group:last-child {
+  margin-bottom: 0.2rem;
+}
+
+.back-test-group-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #38BDF8;
+  margin-bottom: 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.24);
+}
+
+.back-test-group-title i {
+  color: #38BDF8;
+  font-size: 0.75rem;
+}
+
+.back-test-items-list li {
+  font-size: 0.8rem;
+  color: #E2E8F0;
+  padding: 0.24rem 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+  line-height: 1.4;
+}
+
+.back-test-items-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0.05rem;
+}
+
+.back-test-items-list li i {
+  color: #34D399;
+  font-size: 0.75rem;
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.back-test-items-list li strong {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.back-test-items-list li .param-tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  background: rgba(56, 189, 248, 0.15);
+  color: #38BDF8;
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+  margin-left: 0.25rem;
+  font-weight: 600;
+}
+
+.back-action-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ==========================================================================
+   Page Headers (for Inner Sub-Pages: About, Packages, Tests, Facility, Contact)
+   ========================================================================== */
+.inner-page-hero {
+  background: linear-gradient(135deg, #102C58 0%, #0E3A70 58%, #157CBF 100%);
+  color: #FFFFFF;
+  padding: 2.75rem 0 2.5rem;
+  position: relative;
+  border-bottom: 2px solid #157CBF;
+}
+
+.inner-page-hero h1 {
+  color: #FFFFFF;
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  font-weight: 800;
+  margin-bottom: 0.6rem;
+}
+
+.inner-page-hero p {
+  color: #E2E8F0;
+  font-size: 1.12rem;
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #CBD5E1;
+  margin-bottom: 1.25rem;
+}
+
+.breadcrumbs a {
+  color: #7DD3FC;
+}
+
+.breadcrumbs a:hover {
+  color: #FFFFFF;
+}
+
+.breadcrumbs a {
+  color: #38BDF8;
+}
+
+/* ==========================================================================
+   Comprehensive Test Directory (Live Search & Filter)
+   ========================================================================== */
+.test-search-panel {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-hospital);
+  margin-top: -2.5rem;
+  position: relative;
+  z-index: 10;
+}
+
+.search-input-field {
+  width: 100%;
+  padding: 1.1rem 1.4rem 1.1rem 3.5rem;
+  font-size: 1.1rem;
+  font-size: .9rem;
+  color: var(--ink);
+  background: #fff;
+  transition: var(--t-fast);
+  outline: none;
+  background: var(--bg-slate-gray);
+  color: var(--text-charcoal-dark);
+  transition: var(--transition-fast);
+}
+
+.search-input-field:focus {
+  border-color: var(--color-sen-orange);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18);
+}
+
+.category-pill-filter {
+  background: #FFFFFF;
+  color: #157CBF;
+  border: 1.5px solid #157CBF;
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.category-pill-filter:hover,
+.category-pill-filter.active {
+  background: #157CBF;
+  color: #FFFFFF;
+  border-color: #157CBF;
+  box-shadow: 0 6px 16px rgba(21, 124, 191, 0.35);
+  transform: translateY(-1px);
+}
+
+.test-grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 1.5rem;
+}
+
+.test-catalog-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.test-catalog-card:hover {
+  transform: translateY(-4px);
+  border-color: #157CBF;
+  box-shadow: 0 14px 28px rgba(21, 124, 191, 0.15);
+}
+
+/* ==========================================================================
+   INTERACTIVE 3D TIMELINE TREE (HERITAGE & PROGRESSION)
+   User Experience:
+   - Scroll-triggered node reveal ("niche aaye tho next option dikhe")
+   - Click-to-Float 3D physics ("uspr click kre tho float ho")
+   - Cross-device & iOS WebKit hardware acceleration
+   ========================================================================== */
+.timeline-tree-container {
+  position: relative;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 4rem;
+  overflow: visible;
+}
+
+/* Glowing central vine / tree trunk stem */
+.timeline-tree-stem {
+  position: absolute;
+  top: 40px;
+  bottom: 40px;
+  left: 28px;
+  width: 4px;
+  background: linear-gradient(180deg, #102C58 0%, #157CBF 45%, #38BDF8 100%);
+  border-radius: 4px;
+  box-shadow: 0 0 12px rgba(21, 124, 191, 0.35);
+}
+
+@media (min-width: 768px) {
+  .timeline-tree-stem {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* Branch Items */
+.tree-branch-item {
+  position: relative;
+  display: flex;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  transform: translateY(35px) scale(0.96);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+  padding-left: 65px;
+}
+
+/* When scrolled into viewport */
+.tree-branch-item.tree-node-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Desktop 2-column alternating branch layout */
+@media (min-width: 768px) {
+  .tree-branch-item {
+    padding-left: 0;
+    width: 50%;
+  }
+
+  .tree-branch-item.branch-left {
+    left: 0;
+    padding-right: 45px;
+    justify-content: flex-end;
+  }
+
+  .tree-branch-item.branch-right {
+    left: 50%;
+    padding-left: 45px;
+    justify-content: flex-start;
+  }
+}
+
+/* Central Node Marker on the Tree Trunk */
+.tree-node-marker {
+  position: absolute;
+  top: 20px;
+  left: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 3px solid #157CBF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #157CBF;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 14px rgba(21, 124, 191, 0.28);
+  cursor: pointer;
+  z-index: 5;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, background 0.35s ease, color 0.35s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 768px) {
+  .branch-left .tree-node-marker {
+    right: -20px;
+    left: auto;
+  }
+
+  .branch-right .tree-node-marker {
+    left: -20px;
+  }
+}
+
+.tree-node-marker:hover,
+.tree-branch-item.tree-active .tree-node-marker {
+  transform: scale(1.3);
+  background: #157CBF;
+  color: #FFFFFF;
+  box-shadow: 0 0 25px rgba(21, 124, 191, 0.65);
+}
+
+/* Milestone Card Body */
+.tree-milestone-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem;
+  box-shadow: var(--shadow-hospital);
+  cursor: pointer;
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.tree-milestone-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  border-color: #157CBF;
+  box-shadow: 0 18px 36px -10px rgba(16, 44, 88, 0.14), 0 0 0 1px rgba(21, 124, 191, 0.28);
+}
+
+/* 3D FLOATING STATE on Click ("uspr click kre tho float ho") */
+.tree-milestone-card.tree-card-floating {
+  transform: translateY(-16px) scale(1.04) translateZ(40px) !important;
+  border-color: #157CBF !important;
+  box-shadow: 0 30px 60px -10px rgba(21, 124, 191, 0.35), 0 0 0 2px #157CBF !important;
+  z-index: 25;
+}
+
+.tree-milestone-card.tree-card-floating .floating-glow-tag {
+  display: inline-flex !important;
+}
+
+.tree-milestone-card.tree-card-floating .floating-extra-details {
+  max-height: 250px !important;
+  opacity: 1 !important;
+  margin-top: 1rem !important;
+  padding-top: 0.85rem !important;
+}
+
+.floating-extra-details {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border-top: 1px dashed rgba(99, 102, 241, 0.35);
+  font-size: 0.82rem;
+  color: #475569;
+  line-height: 1.5;
+}
+
+/* Floating Year Pills Navigator */
+.tree-nav-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+
+.tree-year-pill {
+  background: #FFFFFF;
+  color: #157CBF;
+  border: 1.5px solid #157CBF;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: var(--shadow-subtle);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tree-year-pill:hover,
+.tree-year-pill.active {
+  background: #157CBF;
+  color: #FFFFFF;
+  border-color: #157CBF;
+  box-shadow: 0 6px 16px rgba(21, 124, 191, 0.35);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Modals & Notifications
+   ========================================================================== */
+.hospital-modal-backdrop,
+.modal-backdrop {
+  display: none !important;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(11, 15, 25, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.hospital-modal-backdrop.active,
+.modal-backdrop.active {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.hospital-modal-card,
+.modal-card {
+  background: #fff;
+  border-radius: var(--r-xl, 1rem);
+  max-width: 540px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+  position: relative;
+  transform: scale(0.95);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hospital-modal-backdrop.active .hospital-modal-card,
+.modal-backdrop.active .modal-card {
+  transform: scale(1);
+}
+
+.hospital-modal-head,
+.modal-header {
+  padding: 1.25rem 1.75rem;
+  border-bottom: 1px solid var(--grey-200, #E5E7EB);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 10;
+}
+
+.modal-close-round {
+  background: var(--bg-slate-gray);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: var(--text-charcoal-muted);
+  cursor: pointer;
+  border: none;
+  transition: var(--transition-fast);
+}
+
+.modal-close-round:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* Toast Message */
+.hospital-toast-box {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--bg-charcoal);
+  color: #FFFFFF;
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  z-index: 3000;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border-left: 4px solid var(--color-verified-green);
+}
+
+.hospital-toast-box.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Floating WhatsApp Button */
+.floating-whatsapp-widget,
+.btn-floating-whatsapp,
+.whatsapp-float {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #25D366 0%, #16A34A 100%) !important;
+  color: #FFFFFF !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.48);
+  animation: waPulse 2.4s infinite;
+  z-index: 9990 !important;
+  text-decoration: none;
+  transition: var(--transition-fast);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.floating-whatsapp-widget:hover,
+.btn-floating-whatsapp:hover,
+.whatsapp-float:hover {
+  background: linear-gradient(135deg, #22C35E 0%, #128C7E 100%) !important;
+  box-shadow: 0 12px 30px rgba(37, 211, 102, 0.65);
+  transform: scale(1.1) translateY(-3px);
+  color: #FFFFFF !important;
+}
+
+.mobile-tab-icon-wrap i.fa-whatsapp {
+  color: #16A34A !important;
+}
+
+@keyframes waPulse {
+
+  0%,
+  100% {
+    box-shadow: 0 6px 24px rgba(37, 211, 102, .4);
+  }
+
+  50% {
+    box-shadow: 0 6px 44px rgba(37, 211, 102, .65);
+  }
+}
+
+/* Footer (Mockup Deep Oxford Navy) */
+.hospital-footer {
+  background: #0D2448;
+  color: #CBD5E1;
+  padding: 5rem 0 2rem;
+  border-top: 2px solid #157CBF;
+}
+
+.hospital-footer h4 {
+  color: #FFFFFF;
+}
+
+.footer-link-item {
+  color: #CBD5E1;
+  font-size: 0.92rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+  transition: var(--transition-fast);
+}
+
+.footer-link-item:hover {
+  color: #38BDF8;
+  transform: translateX(4px);
+}
+
+/* Responsive adjustments (Phones & Tablets < 1024px) */
+@media (max-width: 1023.98px) {
+  .top-clinical-bar {
+    display: none;
+  }
+
+  .nav-links-menu,
+  .hospital-nav nav {
+    display: none !important;
+  }
+
+  .timeline-vertical-line::before {
+    left: 20px;
+  }
+
+  .timeline-event-card {
+    flex-direction: column !important;
+    align-items: flex-start;
+    padding-left: 55px;
+  }
+
+  .timeline-event-box {
+    width: 100%;
+  }
+
+  .timeline-event-node {
+    left: 20px;
+    transform: none;
+  }
+
+  /* Body bottom padding to prevent content being covered by sticky action bar */
+  body {
+    padding-bottom: 72px;
+  }
+
+  /* Reposition floating WhatsApp button above the mobile sticky action bar */
+  .floating-whatsapp-widget,
+  .btn-floating-whatsapp,
+  .whatsapp-float {
+    bottom: 5.2rem !important;
+    right: 1.25rem !important;
+    width: 48px !important;
+    height: 48px !important;
+    font-size: 1.6rem !important;
+    box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4) !important;
+  }
+}
+
+/* ==========================================================================
+   Mobile Bottom Sticky Quick-Action Bar
+   ========================================================================== */
+.mobile-sticky-action-bar {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1.5px solid rgba(226, 232, 240, 0.85);
+  box-shadow: 0 -4px 24px rgba(12, 35, 64, 0.12), 0 -1px 3px rgba(12, 35, 64, 0.05);
+  z-index: 1200;
+  padding: 0.45rem 0.75rem max(0.55rem, env(safe-area-inset-bottom));
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 768px) {
+  .mobile-sticky-action-bar {
+    display: block;
+  }
+}
+
+.mobile-action-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 0.35rem;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.mobile-action-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  text-decoration: none;
+  padding: 0.3rem 0.2rem;
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+  color: var(--text-charcoal-body);
+}
+
+.mobile-action-tab:active {
+  transform: scale(0.92);
+  background: rgba(241, 245, 249, 0.8);
+}
+
+.mobile-tab-icon-wrap {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  margin-bottom: 0.15rem;
+  border-radius: 50%;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  transition: all 0.2s ease;
+}
+
+.mobile-action-tab:hover .mobile-tab-icon-wrap,
+.mobile-action-tab:active .mobile-tab-icon-wrap {
+  background: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.mobile-tab-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  letter-spacing: 0.01em;
+  color: #334155;
+  line-height: 1.1;
+  text-align: center;
+}
+
+/* Primary Center Action Button (Book Home Visit) */
+.mobile-action-btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: #157CBF;
+  color: #FFFFFF !important;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid #157CBF;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(21, 124, 191, 0.42);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  white-space: nowrap;
+  flex: 1.4;
+}
+
+.mobile-action-btn-primary:hover {
+  background: #106399;
+  border-color: #106399;
+}
+
+.mobile-action-btn-primary:active {
+  transform: scale(0.95);
+  box-shadow: 0 2px 6px rgba(21, 124, 191, 0.3);
+}
+
+.mobile-action-btn-primary .pulse-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5);
+  animation: mobile-pulse 2.2s infinite;
+  pointer-events: none;
+}
+
+@keyframes mobile-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6);
+  }
+
+  70% {
+    box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+
+/* ==========================================================================
+   CROSS-OS & MULTI-DEVICE RESPONSIVE ALIGNMENT ENGINE
+   Flawless UX across iOS (iPhone/iPad Safari), Android (Chrome/Samsung), macOS & Windows
+   ========================================================================== */
+
+/* Universal Box Model & Viewport Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  height: 100%;
+  width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  width: 100%;
+  max-width: 100vw;
+  min-height: 100%;
+  min-height: 100dvh;
+  overflow-x: clip;
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevent accidental horizontal blowout across all devices */
+.site-wrapper,
+main,
+header,
+footer,
+section {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: clip;
+}
+
+/* iOS Dynamic Island & Android Navigation Bar Safe Area Spacing */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .mobile-sticky-action-bar {
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+    padding-left: calc(0.75rem + env(safe-area-inset-left, 0px));
+    padding-right: calc(0.75rem + env(safe-area-inset-right, 0px));
+  }
+}
+
+/* Breakpoint Alignment: Mobile & Small Tablets (< 1024px) */
+@media (max-width: 1023.98px) {
+  body {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .mobile-sticky-action-bar {
+    display: flex !important;
+  }
+
+  /* Elevate floating WhatsApp button above sticky bar */
+  .floating-whatsapp-widget,
+  .btn-floating-whatsapp,
+  .whatsapp-float {
+    bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)) !important;
+    right: 1.15rem !important;
+    width: 50px !important;
+    height: 50px !important;
+    font-size: 1.65rem !important;
+    z-index: 9990 !important;
+  }
+
+  /* Flip cards touch optimization for smartphones */
+  .flip-card-3d-wrap {
+    height: 485px !important;
+    touch-action: pan-y;
+  }
+
+  /* Ensure package badges & parameter pills don't wrap awkwardly */
+  .package-param-badge {
+    font-size: 0.72rem;
+    padding: 0.2rem 0.5rem;
+  }
+}
+
+/* ==========================================================================
+   LAPTOP & DESKTOP COMPUTER PIXEL-PERFECT ALIGNMENT ENGINE (1024px – 4K UHD)
+   Flawless UX across Laptops (1024px-1366px), Full HD (1920px) & 4K Monitors
+   ========================================================================== */
+
+/* 1. Small Laptops & Windows 125%-150% Display Scaling (1024px – 1279.98px) */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+
+  .hospital-nav,
+  .navbar-sticky-glass {
+    padding-top: 0.25rem !important;
+    padding-bottom: 0.25rem !important;
+  }
+
+  .nav-container-flex {
+    padding: 0.55rem 1rem !important;
+    gap: 0.65rem !important;
+  }
+
+  .hospital-brand-logo {
+    height: 40px !important;
+    max-width: 145px !important;
+  }
+
+  .nav-links-menu,
+  .navbar-sticky-glass nav {
+    gap: 0.65rem !important;
+  }
+
+  .nav-link-btn,
+  .navbar-sticky-glass nav a {
+    font-size: 0.76rem !important;
+    padding: 0.35rem 0 !important;
+    white-space: nowrap !important;
+  }
+
+  header .btn-hospital-orange,
+  header .btn-hospital-primary,
+  .navbar-sticky-glass .btn-hospital-primary {
+    font-size: 0.75rem !important;
+    padding: 0.45rem 0.9rem !important;
+    white-space: nowrap !important;
+  }
+
+  /* 3-Column Package Cards on Laptops */
+  .flip-card-3d-wrap {
+    height: 410px !important;
+  }
+
+  .card-package-title {
+    font-size: 1.15rem !important;
+  }
+
+  .card-specs-strip {
+    gap: 0.3rem !important;
+    padding: 0.45rem 0.55rem !important;
+  }
+
+  .spec-strip-box span.lbl {
+    font-size: 0.6rem !important;
+  }
+
+  .spec-strip-box span.val {
+    font-size: 0.75rem !important;
+  }
+}
+
+/* 2. Standard Laptops & Desktops (1280px – 1535.98px) */
+@media (min-width: 1280px) and (max-width: 1535.98px) {
+
+  .nav-container-flex {
+    max-width: 1320px !important;
+    padding: 0.65rem 1.5rem !important;
+    gap: 1rem !important;
+  }
+
+  .hospital-brand-logo {
+    height: 46px !important;
+    max-width: 165px !important;
+  }
+
+  .nav-links-menu,
+  .navbar-sticky-glass nav {
+    gap: 1.05rem !important;
+  }
+
+  .nav-link-btn,
+  .navbar-sticky-glass nav a {
+    font-size: 0.84rem !important;
+  }
+
+  header .btn-hospital-orange,
+  header .btn-hospital-primary {
+    font-size: 0.8rem !important;
+    padding: 0.55rem 1.15rem !important;
+  }
+
+  .flip-card-3d-wrap {
+    height: 415px !important;
+  }
+}
+
+/* 3. Large Desktop Monitors & 2K / 4K UHD (>= 1536px) */
+@media (min-width: 1536px) {
+  .max-w-7xl,
+  .nav-container-flex {
+    max-width: 1380px !important;
+  }
+
+  .nav-links-menu {
+    gap: 1.45rem !important;
+  }
+
+  .nav-link-btn {
+    font-size: 0.94rem !important;
+  }
+
+  .flip-card-3d-wrap {
+    height: 420px !important;
+  }
+}
+
+/* 4. Desktop Top Clinical Bar Spacing & Flex Harmony */
+@media (min-width: 769px) {
+  .top-bar-flex {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+
+  .top-bar-item {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.4rem !important;
+    color: #F1F5F9 !important;
+    text-decoration: none !important;
+    transition: color 0.2s ease !important;
+  }
+
+  .top-bar-item:hover {
+    color: #FFFFFF !important;
+  }
+}
+
+/* 5. Desktop Body & Sticky Bar Deactivation */
+@media (min-width: 1024px) {
+  body {
+    padding-bottom: 0 !important;
+  }
+
+  .mobile-sticky-action-bar {
+    display: none !important;
+  }
+
+  .floating-whatsapp-widget,
+  .btn-floating-whatsapp,
+  .whatsapp-float {
+    position: fixed !important;
+    bottom: 2rem !important;
+    right: 2rem !important;
+    width: 58px !important;
+    height: 58px !important;
+    z-index: 9990 !important;
+  }
+
+  .modal-card,
+  #bookingModal>div,
+  #holidayModal>div {
+    max-height: 85vh !important;
+  }
+}
+
+/* 6. Custom Desktop Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94A3B8;
+  border-radius: 9999px;
+  border: 2px solid #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748B;
+}
+
+/* Small iPhone / Android Phone Alignment (<= 380px, e.g. iPhone SE, iPhone mini, Galaxy Fold) */
+@media (max-width: 380px) {
+  .mobile-sticky-action-bar {
+    gap: 0.25rem;
+    padding: 0.4rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom, 0px)) 0.5rem;
+  }
+
+  .mobile-action-tab {
+    padding: 0.2rem;
+  }
+
+  .mobile-tab-icon-wrap {
+    width: 28px;
+    height: 28px;
+  }
+
+  .mobile-tab-icon-wrap i {
+    font-size: 0.8rem;
+  }
+
+  .mobile-tab-label {
+    font-size: 0.58rem;
+  }
+
+  .mobile-action-btn-primary {
+    font-size: 0.7rem;
+    padding: 0.55rem 0.75rem;
+    gap: 0.25rem;
+  }
+
+  .flip-card-3d-wrap {
+    height: 500px !important;
+  }
+}
+
+/* Table Responsive Scrolling for Clinical Test Lists on Touch Devices */
+.test-table-container,
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
+}
+
+.test-table-container::-webkit-scrollbar,
+.table-responsive::-webkit-scrollbar {
+  height: 6px;
+}
+
+.test-table-container::-webkit-scrollbar-thumb,
+.table-responsive::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+/* WebKit / Safari Hardware Acceleration & Anti-Flicker for 3D Cards */
+.flip-card-3d-wrap,
+.flip-card-3d-inner,
+.flip-card-3d-front,
+.flip-card-3d-back {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+}
+
+/* Modal Windows Flawless Vertical Centering across Viewport Sizes */
+.modal-backdrop-safe {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+
+/* ==========================================================================
+   OFFICIAL SEN DIAGNOSTICS LOGO INTEGRATION (Header, Footer & Mobile)
+   ========================================================================== */
+.hospital-brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  gap: 0.75rem;
+}
+
+.hospital-brand-logo {
+  height: 50px;
+  width: auto;
+  max-width: 185px;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(12, 35, 64, 0.16);
+  border: 1px solid rgba(12, 35, 64, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: block;
+}
+
+.hospital-brand:hover .hospital-brand-logo {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 4px 14px rgba(12, 35, 64, 0.25);
+}
+
+.footer-logo-img {
+  height: 54px;
+  width: auto;
+  max-width: 210px;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .hospital-brand-logo {
+    height: 40px;
+    max-width: 145px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hospital-brand-logo {
+    height: 35px;
+    max-width: 125px;
+  }
+}
+
+
+/* ==========================================================================
+   ULTIMATE iOS (iPhone / iPad / Safari) & ANDROID ALIGNMENT ENGINE
+   Flawless Cross-Device Pixel Perfection, Zero Horizontal Drift, Safe Areas
+   ========================================================================== */
+
+/* 1. Global Box Sizing & Fluid Viewport Boundaries */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: clip !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 100% !important;
+  min-height: 100dvh !important;
+  position: relative !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  -webkit-overflow-scrolling: touch;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 2. Prevent iOS Safari Auto-Zoom on Form Inputs (<16px triggers zoom) */
+@media screen and (max-width: 1023.98px) {
+
+  input,
+  select,
+  textarea,
+  .input-field {
+    font-size: 16px !important;
+    touch-action: manipulation;
+  }
+}
+
+/* 3. iOS Safe Area Insets (Notch, Dynamic Island, Home Pill) */
+.clinical-topbar,
+.top-clinical-bar {
+  padding-top: max(0.5rem, env(safe-area-inset-top, 0px));
+  padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+}
+
+.hospital-nav,
+.navbar-sticky-glass {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  padding-left: max(0.75rem, env(safe-area-inset-left, 0px)) !important;
+  padding-right: max(0.75rem, env(safe-area-inset-right, 0px)) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+.sen-hero-video {
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+.nav-container-flex {
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+/* 4. Brand & Logo Alignment across mobile screens */
+.hospital-brand {
+  display: flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+  min-width: 0 !important;
+  text-decoration: none !important;
+}
+
+.hospital-brand-logo {
+  height: 48px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  border-radius: 8px;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .hospital-brand-logo {
+    height: 38px !important;
+    max-width: 135px !important;
+  }
+
+  .nav-container-flex {
+    padding: 0.5rem 0.75rem !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .hospital-brand-logo {
+    height: 32px !important;
+    max-width: 115px !important;
+  }
+
+  .nav-container-flex {
+    padding: 0.4rem 0.55rem !important;
+  }
+}
+
+/* 5. Mobile Sticky Bottom Action Bar with iOS Safe-Area */
+@media (max-width: 1023.98px) {
+  body {
+    padding-bottom: calc(75px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .mobile-sticky-action-bar {
+    display: flex !important;
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    justify-content: center !important;
+    align-items: center !important;
+    z-index: 9999 !important;
+    padding-top: 0.35rem !important;
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px)) !important;
+    padding-left: max(0.5rem, env(safe-area-inset-left, 0px)) !important;
+    padding-right: max(0.5rem, env(safe-area-inset-right, 0px)) !important;
+    background: rgba(255, 255, 255, 0.97) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-top: 1px solid rgba(226, 232, 240, 0.9) !important;
+    box-shadow: 0 -4px 20px rgba(12, 35, 64, 0.1) !important;
+    box-sizing: border-box !important;
+  }
+
+  .mobile-action-bar-inner {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    max-width: 480px !important;
+    margin: 0 auto !important;
+    gap: 0.25rem !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Safe Tab Positioning: NEVER let external rules distort individual tabs */
+  .mobile-action-bar-inner .mobile-action-tab,
+  .mobile-sticky-action-bar .mobile-action-tab,
+  .mobile-action-tab {
+    position: relative !important;
+    bottom: auto !important;
+    right: auto !important;
+    left: auto !important;
+    top: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    padding: 0.25rem 0.15rem !important;
+    text-decoration: none !important;
+    color: #1F2937 !important;
+    -webkit-tap-highlight-color: transparent !important;
+    touch-action: manipulation !important;
+  }
+
+  .mobile-action-tab .mobile-tab-icon-wrap {
+    width: 28px !important;
+    height: 28px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 1.15rem !important;
+  }
+
+  .mobile-action-tab .mobile-tab-label {
+    font-size: 0.65rem !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em !important;
+    white-space: nowrap !important;
+    line-height: 1.2 !important;
+    margin-top: 2px !important;
+    color: #374151 !important;
+  }
+
+  .mobile-action-btn-primary {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.35rem !important;
+    padding: 0.55rem 0.95rem !important;
+    border-radius: 9999px !important;
+    background: #157CBF !important;
+    color: #FFFFFF !important;
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    border: 1.5px solid #157CBF !important;
+    box-shadow: 0 4px 14px rgba(21, 124, 191, 0.4) !important;
+    cursor: pointer !important;
+    -webkit-tap-highlight-color: transparent !important;
+    touch-action: manipulation !important;
+  }
+
+  /* Floating WhatsApp Button: Exclusively target the floating round button */
+  .floating-whatsapp-widget,
+  .btn-floating-whatsapp,
+  .whatsapp-float {
+    position: fixed !important;
+    bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)) !important;
+    right: 1.25rem !important;
+    z-index: 9990 !important;
+  }
+
+  /* Flip Cards Touch & Alignment on Smartphones */
+  .flip-card-3d-wrap {
+    height: 430px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    touch-action: pan-y !important;
+  }
+
+  .back-test-scroll-area {
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-y: contain !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .flip-card-3d-wrap {
+    height: 500px !important;
+  }
+
+  .mobile-action-tab {
+    padding: 0.15rem 0.1rem !important;
+  }
+
+  .mobile-tab-label {
+    font-size: 0.58rem !important;
+  }
+
+  .mobile-action-tab .mobile-tab-icon-wrap {
+    width: 24px !important;
+    height: 24px !important;
+    font-size: 1rem !important;
+  }
+
+  .mobile-action-btn-primary {
+    font-size: 0.72rem !important;
+    padding: 0.48rem 0.7rem !important;
+  }
+}
+
+/* 6. Touch-Friendly Table Scrolling for Clinical Directory (Android / iPhone) */
+.table-responsive,
+.test-table-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior-x: contain !important;
+  display: block !important;
+  position: relative !important;
+  box-sizing: border-box !important;
+}
+
+/* 7. Modal Dialogs Flawless Vertical Centering across Viewport Sizes */
+.modal-overlay,
+.hospital-modal-backdrop,
+.modal-backdrop,
+#bookingModal,
+#holidayModal,
+#booking-modal,
+#holiday-modal,
+#imageModal {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  z-index: 10050 !important;
+  padding: 1rem !important;
+  box-sizing: border-box !important;
+}
+
+/* 8. Container & Section Boundaries (Safe for Sticky Header & iOS 3D Flip) */
+main,
+section,
+footer,
+.site-wrapper {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
+
+.navbar-sticky-glass {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  z-index: 1000;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100% !important;
+  height: auto;
+}
+
+/* ==========================================================================
+   DR. SEN AI DIAGNOSTIC ASSISTANT BOT (FLOATING DOCTOR AVATAR + CHAT WIDGET)
+   ========================================================================== */
+.sen-ai-launcher {
+  position: fixed;
+  bottom: 6.4rem;
+  right: 2rem;
+  z-index: 9992;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.sen-ai-launcher.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.85);
+}
+
+.sen-ai-tooltip {
+  background: #0C2340;
+  color: #FFFFFF;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.45rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 10px 25px rgba(12, 35, 64, 0.28);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.sen-ai-tooltip .ai-sparkle {
+  color: #157CBF;
+}
+
+.sen-ai-avatar-btn {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  padding: 2.5px;
+  background: linear-gradient(135deg, #157CBF 0%, #106399 100%);
+  box-shadow: 0 10px 28px rgba(12, 35, 64, 0.35), 0 0 0 0 rgba(21, 124, 191, 0.45);
+  animation: senBotPulse 2.8s infinite;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
+
+.sen-ai-avatar-btn:hover {
+  transform: scale(1.08) translateY(-2px);
+}
+
+.sen-ai-avatar-btn img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+  background: #0C2340;
+  border: 2px solid #FFFFFF;
+}
+
+.sen-ai-online-dot {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #10B981;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+}
+
+@keyframes senBotPulse {
+
+  0%,
+  100% {
+    box-shadow: 0 10px 28px rgba(12, 35, 64, 0.35), 0 0 0 0 rgba(2, 132, 199, 0.45);
+  }
+
+  60% {
+    box-shadow: 0 10px 28px rgba(12, 35, 64, 0.35), 0 0 0 12px rgba(2, 132, 199, 0);
+  }
+}
+
+.sen-ai-window {
+  position: fixed;
+  bottom: 6.4rem;
+  right: 2rem;
+  width: 395px;
+  max-width: calc(100vw - 1.5rem);
+  height: 560px;
+  max-height: calc(100dvh - 8rem);
+  background: #FFFFFF;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(203, 213, 225, 0.9);
+  box-shadow: 0 25px 60px -12px rgba(12, 35, 64, 0.38);
+  z-index: 9995;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px) scale(0.95);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s ease;
+}
+
+.sen-ai-window.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.sen-ai-header {
+  background: linear-gradient(135deg, #102C58 0%, #0E3A70 60%, #157CBF 100%);
+  color: #FFFFFF;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 2px solid #38BDF8;
+  flex-shrink: 0;
+}
+
+.sen-ai-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.sen-ai-header-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 15%;
+  border: 2px solid #157CBF;
+  background: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.sen-ai-header-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.sen-ai-badge {
+  font-size: 0.6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  background: #157CBF;
+  color: #FFFFFF;
+  padding: 0.1rem 0.4rem;
+  border-radius: 9999px;
+  letter-spacing: 0.04em;
+}
+
+.sen-ai-header-sub {
+  font-size: 0.7rem;
+  color: #BAE6FD;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sen-ai-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.sen-ai-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.sen-ai-icon-btn:hover {
+  background: rgba(21, 124, 191, 0.9);
+}
+
+.sen-ai-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.9rem;
+  background: #F8FAFC;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overscroll-behavior: contain;
+}
+
+.sen-ai-msg-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  max-width: 100%;
+}
+
+.sen-ai-msg-row.user {
+  justify-content: flex-end;
+}
+
+.sen-ai-msg-mini-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 15%;
+  border: 1.5px solid #0284C7;
+  flex-shrink: 0;
+  background: #FFFFFF;
+}
+
+.sen-ai-bubble {
+  max-width: 84%;
+  padding: 0.65rem 0.85rem;
+  border-radius: 1rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  word-wrap: break-word;
+}
+
+.sen-ai-msg-row.bot .sen-ai-bubble {
+  background: #FFFFFF;
+  color: #1E293B;
+  border: 1px solid #E2E8F0;
+  border-bottom-left-radius: 0.25rem;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.sen-ai-msg-row.user .sen-ai-bubble {
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  color: #FFFFFF;
+  border-bottom-right-radius: 0.25rem;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+}
+
+.sen-ai-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+}
+
+.sen-ai-item-card {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-left: 3px solid #157CBF;
+  border-radius: 0.65rem;
+  padding: 0.5rem 0.65rem;
+}
+
+.sen-ai-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-weight: 700;
+  color: #0F172A;
+  font-size: 0.77rem;
+}
+
+.sen-ai-item-price {
+  color: #157CBF;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.sen-ai-item-meta {
+  font-size: 0.7rem;
+  color: #475569;
+  margin-top: 0.2rem;
+  line-height: 1.35;
+}
+
+.sen-ai-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+
+.sen-ai-action-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 0.28rem 0.65rem;
+  border-radius: 9999px;
+  border: 1.5px solid #157CBF;
+  background: #FFFFFF;
+  color: #157CBF;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.18s ease;
+}
+
+.sen-ai-action-chip.primary {
+  background: #157CBF;
+  border-color: #157CBF;
+  color: #FFFFFF;
+}
+
+.sen-ai-action-chip.whatsapp {
+  background: #16A34A;
+  border-color: #16A34A;
+  color: #FFFFFF;
+}
+
+.sen-ai-action-chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(21, 124, 191, 0.28);
+}
+
+.sen-ai-action-chip.whatsapp:hover {
+  background: #15803D;
+  border-color: #15803D;
+  box-shadow: 0 3px 8px rgba(37, 211, 102, 0.35);
+}
+
+.sen-ai-chips-bar {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  overflow-x: auto;
+  background: #FFFFFF;
+  border-top: 1px solid #E2E8F0;
+  flex-shrink: 0;
+  scrollbar-width: none;
+}
+
+.sen-ai-chips-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.sen-ai-quick-chip {
+  white-space: nowrap;
+  font-size: 0.71rem;
+  font-weight: 700;
+  padding: 0.32rem 0.7rem;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  color: #157CBF;
+  border: 1.5px solid #157CBF;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  flex-shrink: 0;
+}
+
+.sen-ai-quick-chip:hover {
+  background: #157CBF;
+  border-color: #157CBF;
+  color: #FFFFFF;
+}
+
+.sen-ai-input-form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  background: #FFFFFF;
+  border-top: 1px solid #E2E8F0;
+  flex-shrink: 0;
+}
+
+.sen-ai-input {
+  flex: 1;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 9999px;
+  padding: 0.52rem 0.9rem;
+  font-size: 0.82rem;
+  color: #0F172A;
+  background: #F8FAFC;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.sen-ai-input:focus {
+  border-color: #0284C7;
+  background: #FFFFFF;
+}
+
+.sen-ai-send-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: #157CBF;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(21, 124, 191, 0.35);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.sen-ai-send-btn:hover {
+  background: #106399;
+  transform: scale(1.06);
+}
+
+@media (max-width: 1023.98px) {
+  .sen-ai-launcher {
+    bottom: calc(9.1rem + env(safe-area-inset-bottom, 0px));
+    right: 1.15rem;
+  }
+
+  .sen-ai-avatar-btn {
+    width: 52px;
+    height: 52px;
+  }
+
+  .sen-ai-tooltip {
+    display: none;
+  }
+
+  .sen-ai-window {
+    z-index: 10010;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    right: max(0.75rem, env(safe-area-inset-right, 0px));
+    left: max(0.75rem, env(safe-area-inset-left, 0px));
+    width: auto;
+    max-width: none;
+    height: min(76dvh, 560px);
+    max-height: calc(100dvh - 1.5rem - env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Clean Hardware Backface Culling without Mid-Flip Stutter */
+@media (hover: none) {
+  .flip-card-3d-wrap:hover .flip-card-3d-front {
+    border-color: var(--border-light);
+    box-shadow: 0 10px 25px -5px rgba(12, 35, 64, 0.08), 0 8px 10px -6px rgba(12, 35, 64, 0.04);
+  }
+}
+
+/* ==========================================================================
+   FULL-BLEED HERO AI DOCTOR BACKGROUND VIDEO (ROBONEXAI.IN CINEMATIC STYLE)
+   ========================================================================== */
+.sen-hero {
+  position: relative;
+  min-height: calc(100dvh - 115px);
+  min-height: calc(100svh - 115px);
+  isolation: isolate;
+  background: #081222;
+  padding: 2.5rem 0;
+}
+
+.sen-hero-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sen-hero-video {
+  width: 100%;
+  height: 100%;
+  min-width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  will-change: transform;
+}
+
+.sen-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg,
+      rgba(8, 18, 34, 0.85) 0%,
+      rgba(8, 18, 34, 0.56) 46%,
+      rgba(8, 18, 34, 0.16) 100%);
+  pointer-events: none;
+}
+
+.sen-hero-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 18% 25%, rgba(21, 124, 191, 0.25) 0%, transparent 45%),
+    radial-gradient(circle at 82% 75%, rgba(56, 189, 248, 0.16) 0%, transparent 48%);
+  pointer-events: none;
+}
+
+.sen-hero-card-glass {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.ai-generated-badge {
+  border: 1px solid rgba(125, 211, 252, 0.5);
+  background: rgba(8, 32, 56, 0.82);
+  box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: ai-generated-glow 2.8s ease-in-out infinite;
+}
+
+@keyframes ai-generated-glow {
+  50% {
+    box-shadow: 0 0 16px 2px rgba(34, 211, 238, 0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-generated-badge {
+    animation: none;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .sen-hero {
+    min-height: 460px;
+    padding: 1.75rem 0 2.25rem;
+  }
+
+  .sen-hero-video {
+    object-position: 50% center;
+  }
+
+  .sen-hero-overlay {
+    background: linear-gradient(180deg,
+        rgba(8, 18, 34, 0.52) 0%,
+        rgba(8, 18, 34, 0.72) 52%,
+        rgba(8, 18, 34, 0.90) 100%);
+  }
+}
+
+/* ==========================================================================
+   PATNA SERVICE NETWORK INTERACTIVE MAP CARD
+   ========================================================================== */
+.patna-map-card {
+  position: relative;
+  border-radius: 1.15rem;
+  overflow: hidden;
+  border: 1.5px solid #B8E1FA;
+  background: #ffffff;
+  box-shadow: 0 16px 38px -12px rgba(16, 44, 88, 0.18);
+  transition: box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.patna-map-card:hover {
+  box-shadow: 0 22px 46px -12px rgba(21, 124, 191, 0.28);
+}
+
+.patna-map-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1200 / 660;
+  overflow: hidden;
+  background: #DFF2FD;
+}
+
+.patna-map-scanline {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg,
+      transparent 0%,
+      transparent 40%,
+      rgba(56, 189, 248, 0.16) 50%,
+      transparent 60%,
+      transparent 100%);
+  background-size: 220% 100%;
+  animation: patnaMapSweep 5.5s ease-in-out infinite;
+}
+
+@keyframes patnaMapSweep {
+  0% {
+    background-position: 160% 0;
+  }
+
+  100% {
+    background-position: -60% 0;
+  }
+}
+
+.patna-map-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 2px;
+  text-decoration: none;
+  animation: patnaCityFloat 3.6s ease-in-out infinite;
+  animation-delay: var(--pin-delay, 0s);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), z-index 0.1s;
+}
+
+.patna-map-pin:hover,
+.patna-map-pin.is-active {
+  z-index: 30;
+  transform: translate(-50%, -54%) scale(1.13);
+}
+
+@keyframes patnaCityFloat {
+
+  0%,
+  100% {
+    transform: translate(-50%, -50%);
+  }
+
+  50% {
+    transform: translate(-50%, calc(-50% - 3px));
+  }
+}
+
+.patna-pin-dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: #38BDF8;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.85);
+  flex-shrink: 0;
+}
+
+.patna-map-pin.is-hub .patna-pin-dot {
+  width: 11px;
+  height: 11px;
+  background: #10B981;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.95);
+}
+
+.patna-pin-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid rgba(56, 189, 248, 0.72);
+  animation: patnaSonarPulse 2.3s cubic-bezier(0, 0, 0.2, 1) infinite;
+  animation-delay: var(--pin-delay, 0s);
+}
+
+.patna-map-pin.is-hub .patna-pin-dot::after {
+  border-color: rgba(16, 185, 129, 0.85);
+  inset: -5px;
+}
+
+@keyframes patnaSonarPulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.95;
+  }
+
+  80%,
+  100% {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+}
+
+.patna-pin-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 1.5px 4.5px;
+  border-radius: 5px;
+  background: rgba(16, 44, 88, 0.92);
+  color: #DFF2FD;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  font-size: 7.5px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+  box-shadow: 0 3px 8px rgba(16, 44, 88, 0.28);
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.patna-map-pin.is-hub .patna-pin-label {
+  background: rgba(16, 44, 88, 0.98);
+  color: #ffffff;
+  border-color: #10B981;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+}
+
+.patna-map-pin:hover .patna-pin-label,
+.patna-map-pin.is-active .patna-pin-label {
+  background: #157CBF;
+  color: #ffffff;
+  border-color: #DFF2FD;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.78);
+}
+
+@media (min-width: 640px) {
+  .patna-pin-label {
+    display: inline-flex;
+    padding: 2.5px 7px;
+    border-radius: 6px;
+    font-size: 10px;
+    line-height: 1.15;
+    letter-spacing: 0.015em;
+  }
+}
+
+@media (max-width: 639px) {
+  .patna-map-pin {
+    padding: 8px;
+    justify-content: center;
+  }
+}
+
+/* Offset in-page anchor targets below sticky header bar */
+[id] {
+  scroll-margin-top: 96px;
+}
+
+.patna-city-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 700;
+  background: #102C58;
+  color: #DFF2FD !important;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  text-decoration: none;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.patna-city-chip:hover,
+.patna-city-chip.is-active {
+  background: #157CBF;
+  color: #ffffff;
+  border-color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+}
+
+/* ==========================================================================
+   INFRASTRUCTURE METRICS COUNTER EFFECTS (GLOW, SHIMMER & 3D LIFT)
+   ========================================================================== */
+.infra-metrics-shell {
+  position: relative;
+  background: linear-gradient(135deg, #0D2448 0%, #102C58 55%, #123B75 100%);
+  border: 1.5px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 18px 40px -12px rgba(16, 44, 88, 0.42);
+  overflow: hidden;
+}
+
+.infra-metrics-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.14) 0%, transparent 48%);
+}
+
+.infra-metric-tile {
+  position: relative;
+  border-radius: 1rem;
+  background: rgba(16, 44, 88, 0.65);
+  border: 1px solid rgba(184, 225, 250, 0.22);
+  overflow: hidden;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.32s ease,
+    background 0.3s ease;
+  animation: infraTileFloat 4.2s ease-in-out infinite;
+  animation-delay: var(--tile-delay, 0s);
+}
+
+.infra-metric-tile::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent 0%, rgba(223, 242, 253, 0.16) 50%, transparent 100%);
+  transform: skewX(-18deg);
+  animation: infraTileShimmer 5.2s ease-in-out infinite;
+  animation-delay: var(--tile-delay, 0s);
+  pointer-events: none;
+}
+
+.infra-metric-tile:hover,
+.infra-metric-tile:focus-visible,
+.infra-metric-tile:active {
+  transform: translateY(-5px) scale(1.03);
+  border-color: #38BDF8;
+  background: rgba(21, 124, 191, 0.32);
+  box-shadow: 0 14px 28px -8px rgba(56, 189, 248, 0.45);
+}
+
+@keyframes infraTileFloat {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes infraTileShimmer {
+
+  0%,
+  40% {
+    left: -130%;
+  }
+
+  75%,
+  100% {
+    left: 160%;
+  }
+}
+
+.infra-metric-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0 auto 0.5rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.infra-metric-tile:hover .infra-metric-icon,
+.infra-metric-tile:focus-visible .infra-metric-icon,
+.infra-metric-tile:active .infra-metric-icon {
+  transform: scale(1.12);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.6);
+}
+
+/* Cross-OS iOS Safari & Android Touch Responsiveness */
+button,
+a,
+[role="button"],
+.patna-map-pin,
+.patna-city-chip,
+.infra-metric-tile {
+  touch-action: manipulation;
+}
+
+.patna-map-canvas img {
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+/* Authentic WhatsApp Green CTA Button */
+.btn-whatsapp-green {
+  background: linear-gradient(135deg, #25D366 0%, #16A34A 100%) !important;
+  color: #FFFFFF !important;
+  border: 1px solid #16A34A !important;
+  border-radius: 9999px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35) !important;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.btn-whatsapp-green:hover,
+.btn-whatsapp-green:focus-visible {
+  background: linear-gradient(135deg, #22C35E 0%, #15803D 100%) !important;
+  border-color: #15803D !important;
+  box-shadow: 0 12px 26px rgba(22, 163, 74, 0.45) !important;
+  transform: translateY(-2px);
+}
+
+.btn-whatsapp-green i {
+  color: #FFFFFF !important;
+}
+
+/* Booking Dual-Confirmation Modal (Lab Desk + Patient WhatsApp) */
+.sen-confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10080;
+  background: rgba(16, 44, 88, 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.sen-confirm-backdrop.active {
+  display: flex;
+}
+
+.sen-confirm-card {
+  width: 100%;
+  max-width: 500px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #FFFFFF;
+  border-radius: 1.25rem;
+  box-shadow: 0 25px 60px rgba(10, 30, 64, 0.38);
+  border: 1px solid #CBD5E1;
+}
+
+.sen-confirm-head {
+  background: linear-gradient(135deg, #102C58 0%, #157CBF 100%);
+  color: #FFFFFF;
+  padding: 0.85rem 1.15rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sen-confirm-ref {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: rgba(37, 211, 102, 0.2);
+  color: #86EFAC;
+  border: 1px solid rgba(37, 211, 102, 0.45);
+  border-radius: 9999px;
+  padding: 0.15rem 0.6rem;
+  margin-bottom: 0.25rem;
+}
+
+.sen-confirm-title {
+  color: #FFFFFF !important;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.25;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.sen-confirm-body {
+  padding: 0.9rem 1.15rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.sen-confirm-notice {
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  border-radius: 0.75rem;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.73rem;
+  line-height: 1.42;
+  color: #064E3B;
+}
+
+.sen-confirm-slip {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 0.75rem;
+  padding: 0.55rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+}
+
+.sen-confirm-slip>div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 1px dashed #E2E8F0;
+  padding-bottom: 0.25rem;
+}
+
+.sen-confirm-slip>div:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.sen-confirm-slip span {
+  color: #64748B;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.sen-confirm-slip strong {
+  color: #102C58;
+  text-align: right;
+  word-break: break-word;
+}
+
+.sen-confirm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.sen-confirm-btn-patient {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border-radius: 9999px;
+  border: 2px solid #16A34A;
+  background: #F0FDF4;
+  color: #15803D !important;
+  font-weight: 700;
+  font-size: 0.84rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.sen-confirm-btn-patient:hover {
+  background: #16A34A;
+  color: #FFFFFF !important;
+}
+
+.sen-confirm-subactions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.sen-confirm-btn-sec {
+  padding: 0.55rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  touch-action: manipulation;
+}
+
+.sen-confirm-btn-sec:hover {
+  background: #E2E8F0;
+}
+
+/* Searchable Total Test & Package Picker in Book Collection Modal */
+.sen-picker-box {
+  position: relative;
+  margin-bottom: 0.4rem;
+}
+
+.sen-picker-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.45rem;
+}
+
+.sen-picker-hint {
+  font-size: 0.72rem;
+  color: #475569;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.sen-picker-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #DFF2FD;
+  color: #102C58;
+  border: 1px solid #93C5FD;
+  border-radius: 9999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.73rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.sen-picker-chip button {
+  background: rgba(16, 44, 88, 0.14);
+  color: #102C58;
+  border: none;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 0.8rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.sen-picker-chip button:hover {
+  background: #102C58;
+  color: #FFFFFF;
+}
+
+.sen-picker-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #FFFFFF;
+  border: 1.5px solid #94A3B8;
+  border-radius: 0.75rem;
+  padding: 0.2rem 0.35rem 0.2rem 0.75rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sen-picker-search-wrap:focus-within {
+  border-color: #157CBF;
+  box-shadow: 0 0 0 3px rgba(21, 124, 191, 0.16);
+}
+
+.sen-picker-icon {
+  color: #157CBF;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.sen-picker-input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #0F172A;
+  font-size: 0.84rem;
+  padding: 0.45rem 0.25rem;
+}
+
+.sen-picker-browse-btn {
+  flex-shrink: 0;
+  background: #EFF6FF;
+  color: #102C58;
+  border: 1px solid #BFDBFE;
+  border-radius: 0.55rem;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+
+.sen-picker-browse-btn:hover {
+  background: #157CBF;
+  color: #FFFFFF;
+  border-color: #157CBF;
+}
+
+.sen-picker-dropdown {
+  position: relative;
+  margin-top: 0.35rem;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 0.85rem;
+  box-shadow: 0 14px 32px rgba(16, 44, 88, 0.18);
+  max-height: 225px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  z-index: 60;
+}
+
+.sen-picker-dropdown.hidden {
+  display: none;
+}
+
+.sen-picker-status {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #F1F5F9;
+  border-bottom: 1px solid #E2E8F0;
+  padding: 0.4rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.sen-picker-done-btn {
+  background: #102C58;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 9999px;
+  padding: 0.18rem 0.65rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sen-picker-item {
+  width: 100%;
+  text-align: left;
+  background: #FFFFFF;
+  border: none;
+  border-bottom: 1px solid #F1F5F9;
+  padding: 0.55rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  touch-action: manipulation;
+}
+
+.sen-picker-item:hover {
+  background: #F0F9FF;
+}
+
+.sen-picker-item.is-added {
+  background: #ECFDF5;
+}
+
+.sen-picker-item-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.sen-picker-item-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #102C58;
+  line-height: 1.25;
+}
+
+.sen-picker-item-meta {
+  font-size: 0.67rem;
+  color: #64748B;
+  margin-top: 0.18rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.sen-picker-badge {
+  background: #E0F2FE;
+  color: #0369A1;
+  font-weight: 700;
+  padding: 0.05rem 0.4rem;
+  border-radius: 9999px;
+  font-size: 0.62rem;
+}
+
+.sen-picker-badge.pkg {
+  background: #DBEAFE;
+  color: #1E3A8A;
+}
+
+.sen-picker-item-right {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.sen-picker-price {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #102C58;
+}
+
+.sen-picker-add-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  background: #157CBF;
+  color: #FFFFFF !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sen-picker-add-pill.added {
+  background: #16A34A;
+  color: #FFFFFF !important;
+}
+
+.sen-picker-custom {
+  background: #F8FAFC;
+  border-bottom: 1px dashed #CBD5E1;
+}
+
+.sen-picker-custom strong {
+  display: block;
+  font-size: 0.77rem;
+  color: #102C58;
+}
+
+.sen-picker-custom>div>span {
+  font-size: 0.67rem;
+  color: #64748B;
+}
+
+.sen-picker-empty {
+  padding: 0.9rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #64748B;
+}
+
+/* Booking Mail Dispatch & Confirmation Buttons */
+.sen-btn-mail-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #102C58 0%, #157CBF 100%);
+  color: #FFFFFF !important;
+  font-weight: 700;
+  border: 1px solid #157CBF;
+  box-shadow: 0 6px 16px rgba(21, 124, 191, 0.28);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+}
+
+.sen-btn-mail-submit:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+.sen-confirm-section-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.sen-confirm-mail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.sen-btn-mail-confirm,
+.sen-btn-gmail-confirm,
+.sen-btn-mail-patient {
+  border-radius: 9999px;
+  padding: 0.62rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+  text-align: center;
+}
+
+.sen-btn-mail-confirm {
+  background: linear-gradient(135deg, #102C58 0%, #157CBF 100%);
+  color: #FFFFFF !important;
+}
+
+.sen-btn-gmail-confirm {
+  background: #EFF6FF;
+  color: #102C58 !important;
+  border: 1.5px solid #157CBF;
+}
+
+.sen-btn-gmail-confirm:hover {
+  background: #157CBF;
+  color: #FFFFFF !important;
+}
+
+.sen-btn-mail-patient {
+  width: 100%;
+  background: #F0F9FF;
+  color: #0369A1 !important;
+  border: 1.5px solid #38BDF8;
+}
+
+.sen-btn-mail-patient:hover {
+  background: #0284C7;
+  color: #FFFFFF !important;
+}
+
+@media (max-width: 1023.98px) {
+
+  .sen-picker-input,
+  #book-patient-email,
+  #booking-form input,
+  #booking-form select,
+  #booking-form textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Shared Legacy Leadership Portrait 3D Lift, Ambient Orbs & Lightbox Modal */
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: orbFloat 18s ease-in-out infinite alternate;
+}
+
+@keyframes orbFloat {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(40px, -30px) scale(1.15);
+  }
+  100% {
+    transform: translate(-30px, 40px) scale(0.9);
+  }
+}
+
+#imageModal {
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+#imageModal.active {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+#imageModal.active img {
+  animation: modalImgLift 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalImgLift {
+  0% {
+    transform: translateY(50px) scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.founder-photo-wrap {
+  perspective: 1200px;
+  -webkit-perspective: 1200px;
+}
+
+.founder-photo-card {
+  transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  will-change: transform, box-shadow;
+}
+
+.founder-photo-card:hover {
+  transform: translateY(-16px) scale(1.025);
+  box-shadow: 0 32px 65px -15px rgba(21, 124, 191, 0.38), 0 16px 28px -8px rgba(12, 35, 64, 0.2);
+}
+
+.founder-photo-card.photo-lifted {
+  animation: photoLiftAnim 1.2s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+}
+
+/* ==========================================================================
+   Cross-Device Compatibility: Mac Safari, iPhone (iOS), Android & Laptops
+   ========================================================================== */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button,
+input,
+select,
+textarea,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+img,
+video,
+svg,
+iframe {
+  max-width: 100%;
+}
+
+/* Smooth iOS momentum scrolling in modals, drawers & scrollable panels */
+.hospital-modal-card,
+.modal-card,
+.back-test-scroll-area,
+.sen-ai-messages,
+.sen-picker-dropdown,
+#mobile-menu-drawer {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent iPhone/iPad Safari auto-zoom on input focus */
+@media (max-width: 1023.98px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  .hospital-modal,
+  .modal-overlay {
+    height: 100vh;
+    height: 100dvh;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* Touchscreens (iPhone, iPad, Android): prevent sticky hover & keep action icons visible */
+@media (hover: none) and (pointer: coarse) {
+  .founder-photo-card:hover,
+  .team-card-3d:hover .team-card-inner {
+    transform: none !important;
+  }
+
+  .team-card-3d .expand-btn {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+}
+
+
+@keyframes photoLiftAnim {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-32px) scale(1.06) rotateX(4deg);
+    box-shadow: 0 45px 85px -15px rgba(21, 124, 191, 0.55);
+  }
+  70% {
+    transform: translateY(-24px) scale(1.045) rotateX(2deg);
+    box-shadow: 0 35px 65px -12px rgba(21, 124, 191, 0.45);
+  }
+  100% {
+    transform: translateY(-16px) scale(1.025);
+  }
+}
+
+/* Enhanced 9-Department Showcase Visual Effects (Running Background + Hover) */
+#clinical-departments-showcase > div > div {
+  position: relative;
+  background: linear-gradient(125deg, #07142b, #0e2c5c, #157cbf, #0b1f42, #07142b) !important;
+  background-size: 320% 320% !important;
+  animation: deptBgRun 8s ease infinite !important;
+  border: 1.5px solid rgba(56, 189, 248, 0.5) !important;
+  box-shadow: 0 24px 60px -15px rgba(8, 22, 48, 0.72), 0 0 28px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+#clinical-departments-showcase > div > div:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 32px 72px -14px rgba(14, 165, 233, 0.45), 0 0 38px rgba(56, 189, 248, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+@keyframes deptBgRun {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+#clinical-departments-showcase > div > div > a.group {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+}
+
+#clinical-departments-showcase > div > div > a.group::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.16) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  pointer-events: none;
+  z-index: 2;
+  animation: deptShimmerRun 5.5s ease-in-out infinite;
+}
+
+@keyframes deptShimmerRun {
+  0% { left: -130%; }
+  55% { left: 145%; }
+  100% { left: 145%; }
+}
+
+#clinical-departments-showcase > div > div > a.group img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+#clinical-departments-showcase > div > div > a.group:hover img {
+  transform: scale(1.028);
+  filter: brightness(1.06) contrast(1.03);
+}
+
+/* Individual 9 Department Interactive Glass Cards */
+.dept-glass-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem;
+  border-radius: 1rem;
+  background: rgba(11, 29, 60, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  box-shadow: 0 10px 26px -10px rgba(3, 10, 24, 0.65);
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.32s ease, background-color 0.28s ease;
+}
+
+.dept-glass-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.14) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  pointer-events: none;
+  transition: left 0.6s ease;
+}
+
+.dept-glass-card:hover,
+.dept-glass-card:active {
+  transform: translateY(-6px) scale(1.02);
+  border-color: rgba(56, 189, 248, 0.9);
+  background: rgba(16, 44, 88, 0.95);
+  box-shadow: 0 20px 38px -10px rgba(14, 165, 233, 0.45), 0 0 18px rgba(56, 189, 248, 0.25);
+}
+
+.dept-glass-card:hover::after {
+  left: 145%;
+}
+
+.dept-img-box {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.65rem;
+  overflow: hidden;
+  background: #061126;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.dept-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.dept-glass-card:hover .dept-img-box img {
+  transform: scale(1.08);
+  filter: brightness(1.08) contrast(1.04);
+}
+
+#clinical-departments-showcase > div > div::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 320px;
+  height: 320px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  animation: deptOrbGlow 10s ease-in-out infinite alternate;
+}
+
+#clinical-departments-showcase > div > div::after {
+  content: "";
+  position: absolute;
+  bottom: -140px;
+  left: -120px;
+  width: 340px;
+  height: 340px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(229, 193, 88, 0.14) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  animation: deptOrbGlow 12s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes deptOrbGlow {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.7; }
+  100% { transform: translate(-25px, 20px) scale(1.18); opacity: 1; }
+}
+
+#clinical-departments-showcase .grid > a.group {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.32s ease, background-color 0.28s ease;
+}
+
+#clinical-departments-showcase .grid > a.group::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.12) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  pointer-events: none;
+  transition: left 0.65s ease;
+}
+
+#clinical-departments-showcase .grid > a.group:hover {
+  transform: translateY(-4px) scale(1.015);
+  border-color: rgba(56, 189, 248, 0.85) !important;
+  box-shadow: 0 14px 28px -8px rgba(21, 124, 191, 0.55), 0 0 16px rgba(56, 189, 248, 0.22);
+  background-color: rgba(20, 50, 98, 0.96);
+}
+
+#clinical-departments-showcase .grid > a.group:hover::after {
+  left: 140%;
+}
+
+body.page-id-11 .wpb-content-wrapper > .vc_row.vc_row-fluid {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* ==========================================================================
+   FINAL UNIVERSAL CROSS-PLATFORM POLISH
+   iOS (iPhone / iPad / Safari), Android, macOS / MacBook, Laptop & Desktop
+   ========================================================================== */
+
+/* Normalize iOS/macOS Safari search & button chrome */
+input[type="search"],
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+select,
+textarea {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+/* Consistent momentum scrolling for all scrollable tables & panels on iOS/Android */
+.overflow-x-auto,
+.overflow-y-auto,
+#nabl-accredited-scope .overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+/* Prevent horizontal overflow from wide headings, flex items, or cards */
+section,
+main,
+footer,
+header {
+  max-width: 100%;
+}
+
+.flex > *,
+.grid > * {
+  min-width: 0;
+}
+
+/* Smooth safe-area bottom spacing on notched iPhones & Android gesture bars */
+@media (max-width: 1023.98px) {
+  .hospital-footer {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .mobile-sticky-action-bar {
+    padding-left: max(0.5rem, env(safe-area-inset-left, 0px)) !important;
+    padding-right: max(0.5rem, env(safe-area-inset-right, 0px)) !important;
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  #sen-ai-launcher,
+  .sen-ai-launcher {
+    bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Compact, non-overlapping map pins on small phones (320px–639px) */
+  .patna-map-pin {
+    padding: 3px !important;
+    gap: 2px !important;
+  }
+
+  .patna-pin-label {
+    font-size: 6.5px !important;
+    padding: 1px 3.5px !important;
+    max-width: 92px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* iPad / Tablet Landscape & MacBook 13" alignment */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .hospital-brand-logo {
+    height: 42px !important;
+    max-width: 155px !important;
+  }
+}
+
+/* Respect reduced-motion accessibility setting across iOS, macOS, Windows & Android */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

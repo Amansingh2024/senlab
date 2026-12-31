@@ -1,0 +1,2102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/jpeg" href="images/sen-logo.jpg">
+  <link rel="apple-touch-icon" href="images/sen-logo.jpg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#157CBF">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sen Diagnostics">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <title>Our Activities &amp; Patient Videos | Sen Diagnostics (Since 1965) | Patna</title>
+  <meta name="description"
+    content="Explore Sen Diagnostics patient education activities and Sen Easy Explain video guides helping patients understand lab reports, causes, health impact, and next steps.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            hospital: {
+              navy: '#0C2340',
+              orange: '#157CBF',
+              charcoal: '#111827',
+              slate: '#1E293B',
+              ice: '#F8FAFC',
+              sky: '#0284C7'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Brand CSS -->
+  <link rel="stylesheet" href="css/style.css?v=20261250">
+
+  <style>
+    /* ============================================================
+       Fancy Bright Aurora & 3D Video Card Effects (No Black)
+       ============================================================ */
+    .activities-hero-bg {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.38) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(56, 189, 248, 0.36) 0%, transparent 48%),
+        radial-gradient(circle at 50% 88%, rgba(34, 211, 238, 0.28) 0%, transparent 50%),
+        linear-gradient(135deg, #157CBF 0%, #0E3A70 44%, #102C58 78%, #0284C7 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Continuous Slow Right-to-Left Reels Wall Behind Hero */
+    .hero-reels-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      display: flex;
+      align-items: stretch;
+      padding: 0.75rem 0;
+    }
+
+    .hero-reels-track {
+      display: flex;
+      align-items: stretch;
+      height: 100%;
+      width: max-content;
+      will-change: transform;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      -webkit-animation: heroReelsRTL 46s linear infinite;
+      animation: heroReelsRTL 46s linear infinite;
+    }
+
+    .hero-reel-tile {
+      flex-shrink: 0;
+      width: 185px;
+      height: 100%;
+      margin-right: 0.75rem;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.3);
+    }
+
+    @media (min-width: 640px) {
+      .hero-reel-tile {
+        width: 230px;
+        margin-right: 0.9rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-reel-tile {
+        width: 270px;
+        margin-right: 1rem;
+      }
+    }
+
+    .hero-reel-tile img {
+      width: 100%;
+      height: 100% !important;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    @-webkit-keyframes heroReelsRTL {
+      0% {
+        -webkit-transform: translate3d(0, 0, 0);
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        -webkit-transform: translate3d(-50%, 0, 0);
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    @keyframes heroReelsRTL {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-reels-track {
+        -webkit-animation: none;
+        animation: none;
+      }
+    }
+
+    .activity-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(75px);
+      pointer-events: none;
+      animation: activityOrbFloat 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes activityOrbFloat {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+      50% {
+        transform: translate(35px, -28px) scale(1.14);
+      }
+      100% {
+        transform: translate(-28px, 32px) scale(0.92);
+      }
+    }
+
+    /* Animated Iridescent Gradient Card Wrapper */
+    .activity-card-shell {
+      position: relative;
+      border-radius: 1.5rem;
+      padding: 2.5px;
+      background: linear-gradient(130deg, #38BDF8, #157CBF, #38BDF8, #06B6D4, #38BDF8);
+      background-size: 300% 300%;
+      animation: activityBorderFlow 7s ease infinite;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 18px 40px -15px rgba(16, 44, 88, 0.22);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      touch-action: manipulation;
+    }
+
+    .activity-card-shell:hover {
+      transform: translateY(-10px) scale(1.015);
+      box-shadow: 0 28px 60px -14px rgba(21, 124, 191, 0.38), 0 0 28px rgba(56, 189, 248, 0.28);
+    }
+
+    .activity-card-shell.is-playing {
+      transform: translateY(-8px) scale(1.018);
+      box-shadow: 0 30px 65px -12px rgba(21, 124, 191, 0.48), 0 0 36px rgba(14, 165, 233, 0.4);
+    }
+
+    @keyframes activityBorderFlow {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .activity-card-inner {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4F8FF 100%);
+      border-radius: calc(1.5rem - 2.5px);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      position: relative;
+    }
+
+    /* Shine Sweep Effect across card */
+    .activity-card-inner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.38) 50%, transparent 80%);
+      transform: skewX(-18deg);
+      transition: left 0.85s ease;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .activity-card-shell:hover .activity-card-inner::before {
+      left: 145%;
+    }
+
+    /* Video Viewport Container */
+    .activity-video-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #102C58 0%, #157CBF 100%);
+      overflow: hidden;
+    }
+
+    .activity-video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .activity-card-shell:hover .activity-video-frame video {
+      transform: scale(1.02);
+    }
+
+    .activity-video-frame.is-portrait {
+      aspect-ratio: 16 / 10;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.35) 0%, transparent 62%),
+        linear-gradient(135deg, #102C58 0%, #0E3A70 52%, #102C58 100%);
+    }
+
+    .activity-video-frame.is-portrait video {
+      object-fit: contain;
+    }
+
+    .activity-video-frame.is-feature-wide {
+      aspect-ratio: 16 / 10;
+    }
+
+    .activity-badge-chip {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      z-index: 15;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 9999px;
+      background: rgba(16, 44, 88, 0.86);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      pointer-events: none;
+      box-shadow: 0 4px 12px rgba(16, 44, 88, 0.35);
+    }
+
+    .activity-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #38BDF8;
+      box-shadow: 0 0 8px #38BDF8;
+      animation: liveDotPulse 1.8s ease-in-out infinite;
+    }
+
+    .activity-card-shell.is-playing .activity-live-dot {
+      background: #34D399;
+      box-shadow: 0 0 10px #34D399;
+    }
+
+    @keyframes liveDotPulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.45);
+        opacity: 0.6;
+      }
+    }
+
+    /* Animated Playing Spectrum Bar under video */
+    .activity-wave-strip {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg, #DFF2FD, #BAE6FD, #BAE6FD);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .activity-wave-strip::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, #38BDF8, #157CBF, #38BDF8);
+      transform: translateX(-100%);
+      transition: opacity 0.3s ease;
+    }
+
+    .activity-card-shell:hover .activity-wave-strip::after,
+    .activity-card-shell.is-playing .activity-wave-strip::after {
+      animation: waveSlide 1.8s linear infinite;
+    }
+
+    @keyframes waveSlide {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(240%);
+      }
+    }
+
+    /* Typewriter Panel Below Every Video */
+    .activity-typewriter-box {
+      background: linear-gradient(135deg, #DFF2FD 0%, #F0F9FF 55%, #F4F8FF 100%);
+      border: 1px solid rgba(21, 124, 191, 0.32);
+      border-radius: 1rem;
+      padding: 1rem 1.1rem;
+      position: relative;
+      min-height: 158px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .typewriter-cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.05em;
+      background: linear-gradient(180deg, #157CBF, #06B6D4);
+      vertical-align: -0.15em;
+      margin-left: 2px;
+      border-radius: 2px;
+      animation: twCursorBlink 0.78s step-end infinite;
+    }
+
+    .typewriter-cursor.done {
+      opacity: 0.45;
+    }
+
+    @keyframes twCursorBlink {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0;
+      }
+    }
+
+    /* Staggered Card Reveal */
+    .activity-reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      animation: revealUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .activity-reveal-1 { animation-delay: 0.08s; }
+    .activity-reveal-2 { animation-delay: 0.22s; }
+    .activity-reveal-3 { animation-delay: 0.36s; }
+    .activity-reveal-4 { animation-delay: 0.48s; }
+    .activity-reveal-5 { animation-delay: 0.6s; }
+    .activity-reveal-6 { animation-delay: 0.72s; }
+
+    @keyframes revealUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ============================================================
+       Interactive 1-by-1 Photo Gallery Showcase (All 8 Photos)
+       ============================================================ */
+    .photo-reel-shell {
+      position: relative;
+      border-radius: 1.75rem;
+      padding: 2.5px;
+      background: linear-gradient(130deg, #38BDF8, #157CBF, #38BDF8, #06B6D4, #38BDF8);
+      background-size: 300% 300%;
+      animation: activityBorderFlow 8s ease infinite;
+      box-shadow: 0 24px 55px -16px rgba(16, 44, 88, 0.28);
+    }
+
+    .photo-reel-inner {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4F8FF 100%);
+      border-radius: calc(1.75rem - 2.5px);
+      overflow: hidden;
+    }
+
+    .photo-stage-viewport {
+      position: relative;
+      height: 310px;
+      width: 100%;
+      overflow: hidden;
+      background: linear-gradient(135deg, #102C58 0%, #0E3A70 55%, #102C58 100%);
+      touch-action: pan-y;
+    }
+
+    @media (min-width: 640px) {
+      .photo-stage-viewport {
+        height: 410px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .photo-stage-viewport {
+        height: 455px;
+      }
+    }
+
+    .photo-stage-backdrop {
+      position: absolute;
+      inset: -10%;
+      width: 120% !important;
+      max-width: none !important;
+      height: 120% !important;
+      object-fit: cover;
+      filter: blur(22px) brightness(0.65);
+      -webkit-filter: blur(22px) brightness(0.65);
+      transform: scale(1.08);
+      opacity: 0.85;
+      transition: opacity 0.55s ease;
+      pointer-events: none;
+    }
+
+    .photo-stage-img {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .photo-stage-img.is-stepping {
+      animation: photoStepForward 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes photoStepForward {
+      0% {
+        opacity: 0.15;
+        transform: translateX(36px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    .photo-step-progress {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 4px;
+      width: 0%;
+      z-index: 20;
+      background: linear-gradient(90deg, #38BDF8, #38BDF8, #BAE6FD);
+    }
+
+    .photo-thumb-card {
+      position: relative;
+      border-radius: 0.9rem;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      cursor: pointer;
+      border: 2px solid rgba(184, 225, 250, 0.7);
+      background: #DFF2FD;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.35s ease, opacity 0.3s ease;
+      opacity: 0.76;
+    }
+
+    .photo-thumb-card:hover {
+      opacity: 1;
+      transform: translateY(-4px);
+      border-color: #157CBF;
+    }
+
+    .photo-thumb-card.is-active {
+      opacity: 1;
+      transform: translateY(-6px) scale(1.04);
+      border-color: #157CBF;
+      box-shadow: 0 14px 28px -8px rgba(21, 124, 191, 0.45), 0 0 0 3px rgba(56, 189, 248, 0.35);
+      z-index: 5;
+    }
+
+    .photo-thumb-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .photo-thumb-num {
+      position: absolute;
+      top: 0.35rem;
+      left: 0.35rem;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 0.12rem 0.42rem;
+      border-radius: 9999px;
+      background: rgba(16, 44, 88, 0.78);
+      color: #FFFFFF;
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+
+    .photo-thumb-card.is-active .photo-thumb-num {
+      background: linear-gradient(135deg, #157CBF, #06B6D4);
+    }
+
+    #activityPhotoModal {
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    #activityPhotoModal.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+  </style>
+</head>
+
+<body class="bg-[#F4F8FF] text-gray-800 font-sans antialiased">
+
+  <!-- ==========================================================================
+       TOP CLINICAL HEADER BAR (LIGHT BLACK / CHARCOAL)
+       ========================================================================== -->
+  <div class="top-clinical-bar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="top-bar-flex">
+        <div class="flex items-center gap-4">
+          <div class="flex items-center gap-2">
+            <a href="https://www.facebook.com/profile.php?id=61556254943224" target="_blank" rel="noopener noreferrer"
+              class="w-6 h-6 rounded-full bg-[#163A70] border border-sky-400/25 flex items-center justify-center text-xs text-slate-100 hover:text-white hover:bg-[#157CBF] transition-colors"><i
+                class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://twitter.com/SenDiagnostics" target="_blank" rel="noopener noreferrer"
+              class="w-6 h-6 rounded-full bg-[#163A70] border border-sky-400/25 flex items-center justify-center text-xs text-slate-100 hover:text-white hover:bg-[#157CBF] transition-colors"><i
+                class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://www.linkedin.com/company/sen-diagnostics/" target="_blank" rel="noopener noreferrer"
+              class="w-6 h-6 rounded-full bg-[#163A70] border border-sky-400/25 flex items-center justify-center text-xs text-slate-100 hover:text-white hover:bg-[#157CBF] transition-colors"><i
+                class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://www.instagram.com/sendiagnostics/" target="_blank" rel="noopener noreferrer"
+              class="w-6 h-6 rounded-full bg-[#163A70] border border-sky-400/25 flex items-center justify-center text-xs text-slate-100 hover:text-white hover:bg-[#157CBF] transition-colors"><i
+                class="fa-brands fa-instagram"></i></a>
+          </div>
+          <button type="button"
+            class="open-holiday-modal text-xs font-semibold text-white bg-[#157CBF] border border-[#157CBF] px-3 py-1 rounded-full hover:bg-[#106399] transition-all flex items-center gap-1.5">
+            <i class="far fa-calendar-alt"></i> List of Holidays 2027
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3 xl:gap-4 text-xs whitespace-nowrap">
+          <a href="tel:+917481953528" class="top-bar-item font-medium">
+            <i class="fas fa-phone-alt"></i> +91 74819 53528
+          </a>
+          <a href="tel:06122225152" class="top-bar-item font-medium hidden xl:inline-flex">
+            <i class="fas fa-phone"></i> 0612 222 5152 / 6868
+          </a>
+          <a href="https://wa.me/917481955502?text=Hello%20Sen%20Diagnostics%2C%20I%20would%20like%20assistance%20with%20diagnostic%20tests%20or%20home%20collection."
+            target="_blank" rel="noopener noreferrer" class="top-bar-item font-medium">
+            <i class="fa-brands fa-whatsapp text-emerald-400"></i> WhatsApp: +91 74819 55502
+          </a>
+          <span class="hidden lg:inline-flex items-center gap-1.5 text-slate-100 font-medium">
+            <i class="fas fa-clock text-[#38BDF8]"></i> Mon-Sat: 7AM - 9PM | Sun: 7AM - 6PM
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MAIN NAVIGATION BAR (WHITE GLASS)
+       ========================================================================== -->
+  <header class="hospital-nav">
+    <div class="nav-container-flex">
+      <a href="index.html" class="hospital-brand" aria-label="Sen Diagnostics - Established 1965">
+        <img src="images/sen-logo.jpg" alt="Sen Diagnostics - The Pioneer of Laboratory Medicine in Bihar - Since 1965"
+          class="hospital-brand-logo">
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden lg:block">
+        <ul class="nav-links-menu">
+          <li><a href="index.html" class="nav-link-btn">Home</a></li>
+          <li><a href="about.html" class="nav-link-btn">About Us</a></li>
+          <li><a href="our-team.html" class="nav-link-btn">Our Team</a></li>
+          <li><a href="center-facility.html" class="nav-link-btn">Lab Services</a></li>
+          <li><a href="test-list.html" class="nav-link-btn">Test Directory</a></li>
+          <li><a href="packages.html" class="nav-link-btn">Health Profiles</a></li>
+          <li><a href="service-centres.html" class="nav-link-btn">Service Points</a></li>
+          <li><a href="our-activities.html" class="nav-link-btn active">Our Activities</a></li>
+          <li><a href="contact-us.html" class="nav-link-btn">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button class="btn-hospital-orange text-sm hidden sm:inline-flex"
+          onclick="openBookingModal('Home Collection Request', 0)">
+          <i class="fas fa-calendar-check mr-1"></i> Book Home Collection
+        </button>
+        <button id="mobile-nav-toggle" class="lg:hidden p-2 text-white hover:text-sky-300 focus:outline-none"
+          aria-label="Toggle menu">
+          <i class="fas fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white border-b border-gray-200 px-6 py-4 shadow-xl">
+      <div class="flex flex-col gap-2.5 font-semibold text-gray-700">
+        <a href="index.html" class="hover:text-sky-600 py-1">Home</a>
+        <a href="about.html" class="hover:text-sky-600 py-1">About Us</a>
+        <a href="our-team.html" class="hover:text-sky-600 py-1">Our Team</a>
+        <a href="center-facility.html" class="hover:text-sky-600 py-1">Lab Services</a>
+        <a href="test-list.html" class="hover:text-sky-600 py-1">Test Directory</a>
+        <a href="packages.html" class="hover:text-sky-600 py-1">Health Profiles</a>
+        <a href="service-centres.html" class="hover:text-sky-600 py-1">Service Points</a>
+        <a href="our-activities.html" class="text-sky-600 py-1">Our Activities</a>
+        <a href="contact-us.html" class="hover:text-sky-600 py-1">Contact Us</a>
+        <button class="btn-hospital-orange text-sm w-full mt-2"
+          onclick="openBookingModal('Home Collection Request', 0)">
+          <i class="fas fa-calendar-check mr-1"></i> Book Home Collection
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION: OUR ACTIVITIES WITH SLOW RIGHT-TO-LEFT HD REELS BACKDROP -->
+  <section class="activities-hero-bg text-white py-16 md:py-24 relative">
+    <!-- Continuous Scrolling 8-Photo HD Reels Strip (Right -> Left, No Overlay Filter) -->
+    <div class="hero-reels-backdrop" aria-hidden="true">
+      <div class="hero-reels-track">
+        <!-- Set A -->
+        <div class="hero-reel-tile"><img src="images/activities/camp-01.jpg" alt="" loading="eager"></div>
+        <div class="hero-reel-tile"><img src="images/activities/camp-02.jpg" alt="" loading="eager"></div>
+        <div class="hero-reel-tile"><img src="images/activities/camp-03.jpg" alt="" loading="eager"></div>
+        <div class="hero-reel-tile"><img src="images/activities/camp-04.jpg" alt="" loading="eager"></div>
+        <div class="hero-reel-tile"><img src="images/activities/camp-05.jpg" alt="" loading="eager"></div>
+        <div class="hero-reel-tile"><img src="images/activities/camp-06.jpg" alt="" loading="eager"></div>
+        <div class="hero-reel-tile"><img src="images/activities/camp-07.jpg" alt="" loading="eager"></div>
+        <div class="hero-reel-tile"><img src="images/activities/camp-08.jpg" alt="" loading="eager"></div>
+        <div class="hero-reel-tile"><img src="images/activities/camp-09.jpg" alt="" loading="eager"></div>
+        <div class="hero-reel-tile"><img src="images/activities/camp-10.jpg" alt="" loading="eager"></div>
+        <div class="hero-reel-tile"><img src="images/activities/camp-11.jpg" alt="" loading="eager"></div>
+        <div class="hero-reel-tile"><img src="images/activities/camp-12.jpg" alt="" loading="eager"></div>
+        <div class="hero-reel-tile"><img src="images/activities/camp-13.jpg" alt="" loading="eager"></div>
+        <div class="hero-reel-tile"><img src="images/activities/camp-14.jpg" alt="" loading="eager"></div>
+        <!-- Set B (Seamless Infinite Loop) -->
+        <div class="hero-reel-tile"><img src="images/activities/camp-01.jpg" alt="" loading="lazy"></div>
+        <div class="hero-reel-tile"><img src="images/activities/camp-02.jpg" alt="" loading="lazy"></div>
+        <div class="hero-reel-tile"><img src="images/activities/camp-03.jpg" alt="" loading="lazy"></div>
+        <div class="hero-reel-tile"><img src="images/activities/camp-04.jpg" alt="" loading="lazy"></div>
+        <div class="hero-reel-tile"><img src="images/activities/camp-05.jpg" alt="" loading="lazy"></div>
+        <div class="hero-reel-tile"><img src="images/activities/camp-06.jpg" alt="" loading="lazy"></div>
+        <div class="hero-reel-tile"><img src="images/activities/camp-07.jpg" alt="" loading="lazy"></div>
+        <div class="hero-reel-tile"><img src="images/activities/camp-08.jpg" alt="" loading="lazy"></div>
+        <div class="hero-reel-tile"><img src="images/activities/camp-09.jpg" alt="" loading="lazy"></div>
+        <div class="hero-reel-tile"><img src="images/activities/camp-10.jpg" alt="" loading="lazy"></div>
+        <div class="hero-reel-tile"><img src="images/activities/camp-11.jpg" alt="" loading="lazy"></div>
+        <div class="hero-reel-tile"><img src="images/activities/camp-12.jpg" alt="" loading="lazy"></div>
+        <div class="hero-reel-tile"><img src="images/activities/camp-13.jpg" alt="" loading="lazy"></div>
+        <div class="hero-reel-tile"><img src="images/activities/camp-14.jpg" alt="" loading="lazy"></div>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <div
+        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#102C58]/70 backdrop-blur-md border border-white/25 text-sky-100 text-xs font-bold uppercase tracking-wider mb-5 shadow-lg"
+        style="-webkit-backdrop-filter: blur(10px);">
+        <i class="fas fa-photo-video text-cyan-300"></i> Sen Easy Explain &bull; Patient Awareness Series
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight font-serif mb-4 [text-shadow:0_2px_18px_rgba(15,23,42,0.85)]">
+        <span class="text-white">Our</span> <span
+          class="text-transparent bg-clip-text bg-gradient-to-r from-[#7DD3FC] via-[#E0F2FE] to-[#FFFFFF]">Activities</span>
+      </h1>
+
+      <div class="max-w-3xl mx-auto bg-[#102C58]/70 backdrop-blur-md border border-white/25 rounded-2xl px-5 py-3.5 mb-7 shadow-xl"
+        style="-webkit-backdrop-filter: blur(12px);">
+        <p class="text-sm sm:text-base text-sky-100 font-medium min-h-[1.6rem]">
+          <i class="fas fa-terminal text-cyan-300 mr-2 text-xs"></i>
+          <span id="hero-typewriter-text"></span><span class="typewriter-cursor !bg-cyan-300"></span>
+        </p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3">
+        <button type="button" onclick="replayAllTypewriters()"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#157CBF] border border-[#157CBF] font-bold text-xs sm:text-sm shadow-lg hover:bg-[#157CBF] hover:text-white hover:-translate-y-0.5 transition-all">
+          <i class="fas fa-rotate-right"></i> Replay Typewriter Story
+        </button>
+        <button type="button" onclick="if(window.openSenAIChat){openSenAIChat();}"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#157CBF] border border-[#157CBF] text-white font-bold text-xs sm:text-sm hover:bg-[#106399] hover:-translate-y-0.5 transition-all shadow-lg">
+          <i class="fas fa-robot"></i> Laboratory Information Assistant
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN ACTIVITIES VIDEO GRID -->
+  <section class="py-14 md:py-20 bg-gradient-to-b from-[#F4F8FF] via-[#DFF2FD]/45 to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Intro Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#157CBF] mb-2">
+            <i class="fas fa-sparkles"></i> Interactive Visual Guides
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-[#102C58] font-serif">
+            Sen Easy Explain <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#102C58] to-[#157CBF]">Video Showcase</span>
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600 max-w-md">
+          Har video ko play karke dekhein aur neeche typewriter style me uski poori clinical summary padhein.
+        </p>
+      </div>
+
+      <!-- 3-Column Animated Video & Typewriter Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- ================= VIDEO CARD 1 ================= -->
+        <article class="activity-card-shell activity-reveal activity-reveal-1" data-card-index="1">
+          <div class="activity-card-inner">
+            <div class="activity-video-frame">
+              <div class="activity-badge-chip">
+                <span class="activity-live-dot"></span>
+                <span>01 &bull; Smart Digital Reports</span>
+              </div>
+              <video controls playsinline webkit-playsinline x-webkit-airplay="allow" preload="metadata"
+                aria-label="Sen Easy Explain Video 1 - Digital Report Made Simple">
+                <source src="images/activities/vd_1.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+            <div class="activity-wave-strip"></div>
+
+            <div class="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#DFF2FD] text-[#102C58]">
+                    <i class="fas fa-mobile-screen-button mr-1"></i> Mobile Report Guide
+                  </span>
+                  <button type="button" onclick="replayCardTypewriter(1)"
+                    class="text-[11px] font-semibold text-[#157CBF] bg-white border border-[#157CBF] hover:bg-[#157CBF] hover:text-white px-2.5 py-0.5 rounded-full transition flex items-center gap-1">
+                    <i class="fas fa-redo text-[10px]"></i> Replay
+                  </button>
+                </div>
+
+                <!-- Typewriter Content Container 1 -->
+                <div class="activity-typewriter-box">
+                  <h3 class="text-base sm:text-lg font-extrabold text-[#102C58] mb-2 leading-snug">
+                    <span id="tw-title-1"></span><span id="tw-title-cursor-1" class="typewriter-cursor"></span>
+                  </h3>
+                  <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed font-medium">
+                    <span id="tw-body-1"></span><span id="tw-body-cursor-1" class="typewriter-cursor"></span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#DFF2FD]">
+                <span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 border border-sky-200 text-[11px] font-semibold">
+                  Hemoglobin &amp; CBC Clarity
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-[#DFF2FD] text-[#102C58] border border-[#B8E1FA] text-[11px] font-semibold">
+                  Normal Range Check
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ================= VIDEO CARD 2 ================= -->
+        <article class="activity-card-shell activity-reveal activity-reveal-2" data-card-index="2">
+          <div class="activity-card-inner">
+            <div class="activity-video-frame">
+              <div class="activity-badge-chip">
+                <span class="activity-live-dot"></span>
+                <span>02 &bull; Doctor Awareness</span>
+              </div>
+              <video controls playsinline webkit-playsinline x-webkit-airplay="allow" preload="metadata"
+                aria-label="Sen Easy Explain Video 2 - Doctor Guided Patient Education">
+                <source src="images/activities/vd_2.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+            <div class="activity-wave-strip"></div>
+
+            <div class="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#DFF2FD] text-[#157CBF]">
+                    <i class="fas fa-user-doctor mr-1"></i> Clinical Guidance
+                  </span>
+                  <button type="button" onclick="replayCardTypewriter(2)"
+                    class="text-[11px] font-semibold text-[#157CBF] bg-white border border-[#157CBF] hover:bg-[#157CBF] hover:text-white px-2.5 py-0.5 rounded-full transition flex items-center gap-1">
+                    <i class="fas fa-redo text-[10px]"></i> Replay
+                  </button>
+                </div>
+
+                <!-- Typewriter Content Container 2 -->
+                <div class="activity-typewriter-box">
+                  <h3 class="text-base sm:text-lg font-extrabold text-[#102C58] mb-2 leading-snug">
+                    <span id="tw-title-2"></span><span id="tw-title-cursor-2" class="typewriter-cursor"></span>
+                  </h3>
+                  <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed font-medium">
+                    <span id="tw-body-2"></span><span id="tw-body-cursor-2" class="typewriter-cursor"></span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#DFF2FD]">
+                <span class="px-2.5 py-1 rounded-lg bg-[#DFF2FD] text-[#157CBF] border border-[#B8E1FA] text-[11px] font-semibold">
+                  Medical Oversight Reviewed
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">
+                  Patient Awareness
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ================= VIDEO CARD 3 ================= -->
+        <article class="activity-card-shell activity-reveal activity-reveal-3" data-card-index="3">
+          <div class="activity-card-inner">
+            <div class="activity-video-frame">
+              <div class="activity-badge-chip">
+                <span class="activity-live-dot"></span>
+                <span>03 &bull; Causes &amp; Next Steps</span>
+              </div>
+              <video controls playsinline webkit-playsinline x-webkit-airplay="allow" preload="metadata"
+                aria-label="Sen Easy Explain Video 3 - Causes Health Impact and Follow Up">
+                <source src="images/activities/vd_3.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+            <div class="activity-wave-strip"></div>
+
+            <div class="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-100 text-cyan-800">
+                    <i class="fas fa-notes-medical mr-1"></i> Health Impact &amp; Action
+                  </span>
+                  <button type="button" onclick="replayCardTypewriter(3)"
+                    class="text-[11px] font-semibold text-[#157CBF] bg-white border border-[#157CBF] hover:bg-[#157CBF] hover:text-white px-2.5 py-0.5 rounded-full transition flex items-center gap-1">
+                    <i class="fas fa-redo text-[10px]"></i> Replay
+                  </button>
+                </div>
+
+                <!-- Typewriter Content Container 3 -->
+                <div class="activity-typewriter-box">
+                  <h3 class="text-base sm:text-lg font-extrabold text-[#102C58] mb-2 leading-snug">
+                    <span id="tw-title-3"></span><span id="tw-title-cursor-3" class="typewriter-cursor"></span>
+                  </h3>
+                  <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed font-medium">
+                    <span id="tw-body-3"></span><span id="tw-body-cursor-3" class="typewriter-cursor"></span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#DFF2FD]">
+                <span class="px-2.5 py-1 rounded-lg bg-cyan-50 text-cyan-700 border border-cyan-200 text-[11px] font-semibold">
+                  Possible Causes
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-[#DFF2FD] text-[#102C58] border border-[#B8E1FA] text-[11px] font-semibold">
+                  Follow-up Next Steps
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- 3-Column Featured Clinical Updates (Same Format & Typewriter) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-10">
+
+        <!-- ================= VIDEO CARD 4 (vd_7.mp4) ================= -->
+        <article class="activity-card-shell activity-reveal activity-reveal-4" data-card-index="4">
+          <div class="activity-card-inner">
+            <div class="activity-video-frame is-portrait">
+              <div class="activity-badge-chip">
+                <span class="activity-live-dot"></span>
+                <span>04 &bull; Bihar's First DxC 500i</span>
+              </div>
+              <video controls playsinline webkit-playsinline x-webkit-airplay="allow" preload="metadata"
+                aria-label="Bihar's First Beckman Coulter DxC 500i Installed at Sen Diagnostics Patna">
+                <source src="images/activities/vd_7.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+            <div class="activity-wave-strip"></div>
+
+            <div class="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#DFF2FD] text-[#102C58]">
+                    <i class="fas fa-microscope mr-1"></i> Hi-Tech Lab Installation
+                  </span>
+                  <button type="button" onclick="replayCardTypewriter(4)"
+                    class="text-[11px] font-semibold text-[#157CBF] bg-white border border-[#157CBF] hover:bg-[#157CBF] hover:text-white px-2.5 py-0.5 rounded-full transition flex items-center gap-1">
+                    <i class="fas fa-redo text-[10px]"></i> Replay
+                  </button>
+                </div>
+
+                <!-- Typewriter Content Container 4 -->
+                <div class="activity-typewriter-box">
+                  <h3 class="text-base sm:text-lg font-extrabold text-[#102C58] mb-2 leading-snug">
+                    <span id="tw-title-4"></span><span id="tw-title-cursor-4" class="typewriter-cursor"></span>
+                  </h3>
+                  <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed font-medium">
+                    <span id="tw-body-4"></span><span id="tw-body-cursor-4" class="typewriter-cursor"></span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#DFF2FD]">
+                <span class="px-2.5 py-1 rounded-lg bg-[#DFF2FD] text-[#102C58] border border-[#B8E1FA] text-[11px] font-semibold">
+                  Beckman Coulter DxC 500i
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 border border-sky-200 text-[11px] font-semibold">
+                  Clinical Chemistry &amp; Immunoassay
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">
+                  Budh Marg, Patna
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ================= VIDEO CARD 5 (vd_5.mp4) ================= -->
+        <article class="activity-card-shell activity-reveal activity-reveal-5" data-card-index="5">
+          <div class="activity-card-inner">
+            <div class="activity-video-frame is-feature-wide">
+              <div class="activity-badge-chip">
+                <span class="activity-live-dot"></span>
+                <span>05 &bull; Updated Lab Timings</span>
+              </div>
+              <video controls playsinline webkit-playsinline x-webkit-airplay="allow" preload="metadata"
+                aria-label="Important Notice Lab and Sample Collection Timings">
+                <source src="images/activities/vd_5.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+            <div class="activity-wave-strip"></div>
+
+            <div class="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800">
+                    <i class="fas fa-clock mr-1"></i> Official Schedule Notice
+                  </span>
+                  <button type="button" onclick="replayCardTypewriter(5)"
+                    class="text-[11px] font-semibold text-[#157CBF] bg-white border border-[#157CBF] hover:bg-[#157CBF] hover:text-white px-2.5 py-0.5 rounded-full transition flex items-center gap-1">
+                    <i class="fas fa-redo text-[10px]"></i> Replay
+                  </button>
+                </div>
+
+                <!-- Typewriter Content Container 5 -->
+                <div class="activity-typewriter-box">
+                  <h3 class="text-base sm:text-lg font-extrabold text-[#102C58] mb-2 leading-snug">
+                    <span id="tw-title-5"></span><span id="tw-title-cursor-5" class="typewriter-cursor"></span>
+                  </h3>
+                  <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed font-medium">
+                    <span id="tw-body-5"></span><span id="tw-body-cursor-5" class="typewriter-cursor"></span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#DFF2FD]">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">
+                  Mon–Sat: 7AM – 9PM (Last 8PM)
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 border border-sky-200 text-[11px] font-semibold">
+                  Sun: 7AM – 6PM (Last 5PM)
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ================= VIDEO CARD 6 (vd_6.mp4) ================= -->
+        <article class="activity-card-shell activity-reveal activity-reveal-6" data-card-index="6">
+          <div class="activity-card-inner">
+            <div class="activity-video-frame is-portrait">
+              <div class="activity-badge-chip">
+                <span class="activity-live-dot"></span>
+                <span>06 &bull; USA Tech Launch</span>
+              </div>
+              <video controls playsinline webkit-playsinline x-webkit-airplay="allow" preload="metadata"
+                aria-label="Beckman Coulter DxC 500i USA Automation Launch at Sen Diagnostics Patna">
+                <source src="images/activities/vd_6.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+            <div class="activity-wave-strip"></div>
+
+            <div class="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#DFF2FD] text-[#102C58]">
+                    <i class="fas fa-award mr-1"></i> Automation Milestone
+                  </span>
+                  <button type="button" onclick="replayCardTypewriter(6)"
+                    class="text-[11px] font-semibold text-[#157CBF] bg-white border border-[#157CBF] hover:bg-[#157CBF] hover:text-white px-2.5 py-0.5 rounded-full transition flex items-center gap-1">
+                    <i class="fas fa-redo text-[10px]"></i> Replay
+                  </button>
+                </div>
+
+                <!-- Typewriter Content Container 6 -->
+                <div class="activity-typewriter-box">
+                  <h3 class="text-base sm:text-lg font-extrabold text-[#102C58] mb-2 leading-snug">
+                    <span id="tw-title-6"></span><span id="tw-title-cursor-6" class="typewriter-cursor"></span>
+                  </h3>
+                  <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed font-medium">
+                    <span id="tw-body-6"></span><span id="tw-body-cursor-6" class="typewriter-cursor"></span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#DFF2FD]">
+                <span class="px-2.5 py-1 rounded-lg bg-[#DFF2FD] text-[#157CBF] border border-[#B8E1FA] text-[11px] font-semibold">
+                  USA DxC 500i &amp; DxH 900
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-[#DFF2FD] text-[#102C58] border border-[#B8E1FA] text-[11px] font-semibold">
+                  Sysmex &amp; iCHROMA-II
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- INTERACTIVE 8-PHOTO PROGRESSIVE SHOWCASE (1-BY-1 STEP FORWARD + ALL TOGETHER STRIP) -->
+      <div id="activities-photo-showcase" class="mt-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#157CBF] mb-2">
+              <i class="fas fa-images"></i> Events, Camps &amp; Launches Gallery
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-[#102C58] font-serif">
+              Sen Diagnostics <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#102C58] to-[#157CBF]">Activity Highlights</span>
+            </h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="photo-play-toggle" onclick="togglePhotoReel()"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#157CBF] hover:bg-[#106399] border border-[#157CBF] text-white text-xs font-bold shadow-md transition">
+              <i class="fas fa-pause"></i> <span>Pause Auto-Slide</span>
+            </button>
+            <button type="button" onclick="stepPhotoReel(-1)"
+              class="w-9 h-9 rounded-full bg-white border border-[#157CBF] hover:bg-[#157CBF] hover:text-white text-[#157CBF] flex items-center justify-center shadow-sm transition"
+              aria-label="Previous photo">
+              <i class="fas fa-chevron-left text-xs"></i>
+            </button>
+            <button type="button" onclick="stepPhotoReel(1)"
+              class="w-9 h-9 rounded-full bg-white border border-[#157CBF] hover:bg-[#157CBF] hover:text-white text-[#157CBF] flex items-center justify-center shadow-sm transition"
+              aria-label="Next photo">
+              <i class="fas fa-chevron-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="photo-reel-shell">
+          <div class="photo-reel-inner p-4 sm:p-6">
+
+            <!-- Main Stage (Left Photo + Right Typewriter Caption & Next-Up Card) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+              <!-- Active Progressive Photo Stage -->
+              <div class="lg:col-span-7 rounded-2xl overflow-hidden shadow-lg relative group">
+                <div id="photo-stage-viewport" class="photo-stage-viewport">
+                  <img id="photo-stage-bg" src="images/activities/camp-01.jpg" alt="" class="photo-stage-backdrop">
+                  <img id="photo-stage-img" src="images/activities/camp-01.jpg"
+                    alt="Sen Diagnostics Activity Highlight"
+                    class="photo-stage-img cursor-pointer"
+                    onclick="openCurrentPhotoModal()">
+
+                  <!-- Top Step Pill -->
+                  <div class="activity-badge-chip">
+                    <span class="activity-live-dot"></span>
+                    <span id="photo-step-badge">Photo 01 / 14 &bull; Live Reel</span>
+                  </div>
+
+                  <!-- Zoom Fullscreen Pill -->
+                  <button type="button" onclick="openCurrentPhotoModal()"
+                    class="absolute top-3 right-3 z-20 px-3 py-1.5 rounded-full bg-[#157CBF] hover:bg-[#106399] text-white text-[11px] font-bold border border-white/30 flex items-center gap-1.5 transition shadow-md">
+                    <i class="fas fa-expand-alt"></i> View HD
+                  </button>
+
+                  <!-- Animated Step Timer Bar -->
+                  <div id="photo-step-progress" class="photo-step-progress"></div>
+                </div>
+              </div>
+
+              <!-- Related Typewriter Content + Next Up Queue -->
+              <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <span id="photo-category-pill"
+                      class="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#DFF2FD] text-[#102C58]">
+                      <i class="fas fa-handshake mr-1"></i> Community Outreach
+                    </span>
+                    <span id="photo-counter-text" class="text-xs font-bold text-[#157CBF]">01 of 14</span>
+                  </div>
+
+                  <div class="activity-typewriter-box !min-h-[195px] flex flex-col justify-center">
+                    <h3 class="text-lg sm:text-xl font-extrabold text-[#102C58] mb-2.5 leading-snug">
+                      <span id="photo-tw-title"></span><span id="photo-tw-title-cursor" class="typewriter-cursor"></span>
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                      <span id="photo-tw-body"></span><span id="photo-tw-body-cursor" class="typewriter-cursor"></span>
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Up Next Peeking Preview Card -->
+                <div onclick="stepPhotoReel(1)"
+                  class="cursor-pointer rounded-2xl bg-gradient-to-r from-[#DFF2FD]/70 via-[#F4F8FF] to-white border border-[#B8E1FA] p-3 flex items-center gap-3 hover:border-[#157CBF] hover:shadow-md transition">
+                  <div class="w-16 h-12 rounded-xl overflow-hidden shrink-0 border border-[#B8E1FA] bg-[#DFF2FD]">
+                    <img id="photo-next-thumb" src="images/activities/camp-02.jpg" alt="Next activity preview"
+                      class="w-full h-full object-cover object-top">
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#157CBF]">
+                      Up Next <i class="fas fa-arrow-right ml-1"></i>
+                    </div>
+                    <div id="photo-next-title" class="text-xs font-bold text-[#102C58] truncate">
+                      TB Mukt Vahini &amp; Community Awareness Desk
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- ALL 14 PHOTOS TOGETHER FILMSTRIP GRID -->
+            <div class="mt-6 pt-5 border-t border-[#DFF2FD]">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-[#102C58] uppercase tracking-wider">
+                  <i class="fas fa-grip mr-1.5 text-[#157CBF]"></i> All 14 Activity Moments (Auto-Advancing 1 by 1)
+                </span>
+                <span class="text-[11px] text-slate-500">Tap any photo to jump or zoom</span>
+              </div>
+              <div id="photo-strip-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+                <div class="photo-thumb-card is-active" data-photo-idx="0" onclick="selectPhotoSlide(0)">
+                  <img src="images/activities/camp-01.jpg" alt="Dr. Indroneel Sen greeting guests at the Mega Health Camp" loading="lazy">
+                  <span class="photo-thumb-num">01</span>
+                </div>
+                <div class="photo-thumb-card" data-photo-idx="1" onclick="selectPhotoSlide(1)">
+                  <img src="images/activities/camp-02.jpg" alt="TB Mukt Vahini Awareness Desk" loading="lazy">
+                  <span class="photo-thumb-num">02</span>
+                </div>
+                <div class="photo-thumb-card" data-photo-idx="2" onclick="selectPhotoSlide(2)">
+                  <img src="images/activities/camp-03.jpg" alt="Floral tribute to Founder Late Dr. Dilip Sen" loading="lazy">
+                  <span class="photo-thumb-num">03</span>
+                </div>
+                <div class="photo-thumb-card" data-photo-idx="3" onclick="selectPhotoSlide(3)">
+                  <img src="images/activities/camp-04.jpg" alt="Dignitaries and medical leaders at the camp" loading="lazy">
+                  <span class="photo-thumb-num">04</span>
+                </div>
+                <div class="photo-thumb-card" data-photo-idx="4" onclick="selectPhotoSlide(4)">
+                  <img src="images/activities/camp-05.jpg" alt="Family leadership and community guests" loading="lazy">
+                  <span class="photo-thumb-num">05</span>
+                </div>
+                <div class="photo-thumb-card" data-photo-idx="5" onclick="selectPhotoSlide(5)">
+                  <img src="images/activities/camp-06.jpg" alt="Stage address at Dr. Dilip Sen Smriti Mega Health Camp 2026" loading="lazy">
+                  <span class="photo-thumb-num">06</span>
+                </div>
+                <div class="photo-thumb-card" data-photo-idx="6" onclick="selectPhotoSlide(6)">
+                  <img src="images/activities/camp-07.jpg" alt="Honoring Late Dr. Dilip Sen on 101st Birth Anniversary" loading="lazy">
+                  <span class="photo-thumb-num">07</span>
+                </div>
+                <div class="photo-thumb-card" data-photo-idx="7" onclick="selectPhotoSlide(7)">
+                  <img src="images/activities/camp-08.jpg" alt="Dr. Indroneel Sen addressing the Mega Health Camp" loading="lazy">
+                  <span class="photo-thumb-num">08</span>
+                </div>
+                <div class="photo-thumb-card" data-photo-idx="8" onclick="selectPhotoSlide(8)">
+                  <img src="images/activities/camp-09.jpg" alt="Community health keynote address" loading="lazy">
+                  <span class="photo-thumb-num">09</span>
+                </div>
+                <div class="photo-thumb-card" data-photo-idx="9" onclick="selectPhotoSlide(9)">
+                  <img src="images/activities/camp-10.jpg" alt="Respectful tribute to Founder Dr. Dilip Sen" loading="lazy">
+                  <span class="photo-thumb-num">10</span>
+                </div>
+                <div class="photo-thumb-card" data-photo-idx="10" onclick="selectPhotoSlide(10)">
+                  <img src="images/activities/camp-11.jpg" alt="Dr. Dilip Sen Smriti Samman Felicitation" loading="lazy">
+                  <span class="photo-thumb-num">11</span>
+                </div>
+                <div class="photo-thumb-card" data-photo-idx="11" onclick="selectPhotoSlide(11)">
+                  <img src="images/activities/camp-12.jpg" alt="Appreciation memento presentation" loading="lazy">
+                  <span class="photo-thumb-num">12</span>
+                </div>
+                <div class="photo-thumb-card" data-photo-idx="12" onclick="selectPhotoSlide(12)">
+                  <img src="images/activities/camp-13.jpg" alt="Honoring community partners and elders" loading="lazy">
+                  <span class="photo-thumb-num">13</span>
+                </div>
+                <div class="photo-thumb-card" data-photo-idx="13" onclick="selectPhotoSlide(13)">
+                  <img src="images/activities/camp-14.jpg" alt="Public health awareness session at the camp" loading="lazy">
+                  <span class="photo-thumb-num">14</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 7: Sen Easy Explain & Community Health / Important Note -->
+      <div class="mt-14 bg-white rounded-3xl p-6 sm:p-10 border border-[#B8E1FA] shadow-lg">
+        <div class="max-w-3xl mb-6">
+          <span class="text-xs font-extrabold text-[#157CBF] uppercase tracking-widest bg-[#DFF2FD] border border-[#B8E1FA] px-3 py-1 rounded-full inline-block mb-2">
+            Our Activities &bull; Sen Easy Explain
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#102C58] mb-2">
+            Sen Easy Explain — Understanding Laboratory Tests
+          </h2>
+          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-2">
+            Lab reports can contain unfamiliar terms and reference intervals. This patient awareness series provides general information in simple English and Hindi to help you discuss laboratory results with your treating physician.
+          </p>
+          <p class="text-xs sm:text-sm text-[#102C58] font-medium bg-[#F4F8FF] border border-[#B8E1FA] rounded-xl p-3">
+            Lab reports ko samajhna kabhi-kabhi mushkil ho sakta hai. Sen Easy Explain mein laboratory tests aur reports se judi saamanya jaankari saral Hindi aur English mein samjhai jaati hai.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+          <div class="p-5 rounded-2xl bg-[#F4F8FF] border border-[#B8E1FA]">
+            <h3 class="text-base font-extrabold text-[#102C58] mb-1.5">Understanding Haemoglobin and CBC</h3>
+            <p class="text-xs text-gray-600 leading-relaxed mb-2">
+              Learn what haemoglobin and a complete blood count measure, and why interpretation depends on age, clinical circumstances and the reference interval.
+            </p>
+            <p class="text-xs text-slate-700 font-medium italic">
+              Jaaniye haemoglobin aur CBC kya maapte hain. Report ko apni umra, lakshanon aur doctor ki salah ke sandarbh mein samjhein.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-[#F4F8FF] border border-[#B8E1FA]">
+            <h3 class="text-base font-extrabold text-[#102C58] mb-1.5">Understanding Abnormal Results</h3>
+            <p class="text-xs text-gray-600 leading-relaxed mb-2">
+              A result outside the reference interval does not necessarily establish a diagnosis. Learn why clinical context and follow-up advice may be important.
+            </p>
+            <p class="text-xs text-slate-700 font-medium italic">
+              Reference range se bahar aane wala har result kisi bimari ka nishchit sanket nahi hota. Apni report par apne treating doctor se baat karein.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-[#F4F8FF] border border-[#B8E1FA]">
+            <h3 class="text-base font-extrabold text-[#102C58] mb-1.5">How Laboratory Testing Works</h3>
+            <p class="text-xs text-gray-600 leading-relaxed mb-2">
+              An overview of sample identification, automated analysis, quality control and result review.
+            </p>
+            <p class="text-xs text-slate-700 font-medium italic">
+              Sample collection se lekar testing aur report review tak laboratory ke mukhya charanon ko samjhein.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-[#F4F8FF] border border-[#B8E1FA]">
+            <h3 class="text-base font-extrabold text-[#102C58] mb-1.5">Laboratory Timings &amp; Collection Information</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">
+              Learn about opening hours, sample collection cutoffs and how to contact the laboratory for preparation queries.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+          <div class="p-5 rounded-2xl bg-white border border-gray-200">
+            <h3 class="text-base font-extrabold text-[#102C58] mb-1.5">Community Health &amp; Institutional Activities</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">
+              This page shares factual information about public health awareness activities, health awareness programmes, community initiatives, and facility updates (changes to laboratory facilities, processes and service availability).
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-[#F4F8FF] border-l-4 border-[#157CBF]">
+            <h3 class="text-base font-extrabold text-[#102C58] mb-1.5">Important Note</h3>
+            <p class="text-xs text-gray-700 leading-relaxed">
+              The material on this website is for general information and education only. It does not provide a diagnosis, medical consultation or treatment recommendation. For interpretation of individual test results and further clinical advice, please consult your treating physician.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Call-to-Action Strip -->
+      <div
+        class="mt-10 rounded-3xl bg-gradient-to-r from-[#102C58] via-[#0E3A70] to-[#157CBF] p-7 sm:p-10 text-white shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-cyan-200 text-xs font-bold mb-2">
+            <i class="fas fa-info-circle"></i> Laboratory Information Assistant
+          </span>
+          <h3 class="text-xl sm:text-2xl font-extrabold font-serif text-white mb-1">Questions About Timings, Prep, or Test Information?</h3>
+          <p class="text-xs sm:text-sm text-sky-50 max-w-2xl leading-relaxed">
+            Enquire via our Laboratory Information Assistant for general administrative and educational test details, or consult your treating physician for report interpretation.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <button type="button" onclick="openBookingModal('Home Collection Request', 0)"
+            class="px-5 py-3 rounded-full bg-white text-[#102C58] border border-white font-bold text-sm shadow-lg hover:bg-sky-50 transition">
+            <i class="fas fa-calendar-check mr-1.5 text-[#157CBF]"></i> Book Test
+          </button>
+          <button type="button" onclick="if(window.openSenAIChat){openSenAIChat();}"
+            class="px-5 py-3 rounded-full bg-[#0B2246] text-white border border-sky-300/60 font-bold text-sm shadow-lg hover:bg-white hover:text-[#102C58] transition">
+            <i class="fas fa-robot mr-1.5 text-sky-300"></i> Open Lab Assistant
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HOSPITAL FOOTER -->
+  <footer class="hospital-footer">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+        <!-- Col 1: Brand & Accreditation -->
+        <div class="lg:col-span-2">
+          <div class="mb-4">
+            <img src="images/sen-logo.jpg" alt="Sen Diagnostics - Since 1965" class="footer-logo-img mb-3">
+          </div>
+          <p class="text-xs text-gray-300 font-semibold mb-1.5">
+            Sen Diagnostics Private Limited. Established 1965. Budh Marg, Patna, Bihar.
+          </p>
+          <p class="text-xs text-gray-400 mb-3 font-mono">CIN: U00092BR1990PTC004168</p>
+          <p class="text-xs text-gray-400 leading-relaxed mb-2 max-w-lg">
+            NABL-accredited central laboratory (ISO 15189:2022, Certificate No. MC-6584 for approved scope) &bull;
+            ISO 9001:2015 certified QMS &bull; ISHTM–AIIMS EQAP (haematology) &amp; Bio-Rad EQAS (clinical chemistry
+            &amp; immunoassay) participant.
+          </p>
+          <p class="text-[11px] text-gray-500 leading-relaxed max-w-lg">
+            External quality assessment helps monitor laboratory performance; participation is not accreditation.
+          </p>
+        </div>
+
+        <!-- Col 2: Navigation Links -->
+        <div>
+          <h4 class="text-base font-bold text-white mb-4 relative pb-2 border-b border-[#1E4785]">Hospital Pages</h4>
+          <ul class="space-y-1.5 text-sm">
+            <li><a href="index.html" class="footer-link-item"><i class="fas fa-chevron-right text-xs text-gray-600"></i>
+                Home</a></li>
+            <li><a href="about.html" class="footer-link-item"><i class="fas fa-chevron-right text-xs text-gray-600"></i>
+                About Us</a></li>
+            <li><a href="our-team.html" class="footer-link-item"><i
+                  class="fas fa-chevron-right text-xs text-gray-600"></i> Our Team &amp; Operations</a></li>
+            <li><a href="center-facility.html" class="footer-link-item"><i
+                  class="fas fa-chevron-right text-xs text-gray-600"></i> Lab Service</a></li>
+            <li><a href="test-list.html" class="footer-link-item"><i
+                  class="fas fa-chevron-right text-xs text-gray-600"></i> Test Directory</a></li>
+            <li><a href="packages.html" class="footer-link-item"><i
+                  class="fas fa-chevron-right text-xs text-gray-600"></i> Health Package</a></li>
+            <li><a href="service-centres.html" class="footer-link-item"><i
+                  class="fas fa-chevron-right text-xs text-gray-600"></i> Service Points</a></li>
+            <li><a href="our-activities.html" class="footer-link-item"><i
+                  class="fas fa-chevron-right text-xs text-gray-600"></i> Our Activities</a></li>
+            <li><a href="contact-us.html" class="footer-link-item"><i
+                  class="fas fa-chevron-right text-xs text-gray-600"></i> Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Central Facility -->
+        <div>
+          <h4 class="text-base font-bold text-white mb-4 relative pb-2 border-b border-[#1E4785]">Central Laboratory
+          </h4>
+          <p class="text-xs text-gray-400 mb-2.5">
+            <i class="fas fa-map-marker-alt text-[#157CBF] mr-2"></i>
+            <a href="https://www.google.com/maps?q=25.606790452775765,85.13403927920602" target="_blank" rel="noopener noreferrer" class="hover:text-white">
+              Sen Diagnostics, Buddh Marg, opp. ISKCON Temple Patna, Fraser Road Area, Patna, Bihar 800001
+            </a>
+          </p>
+          <p class="text-xs text-gray-400 mb-2">
+            <i class="fas fa-phone-alt text-sky-400 mr-2"></i> Front desk: <a href="tel:+917481953528"
+              class="hover:text-white">+91 74819 53528</a>
+          </p>
+          <p class="text-xs text-gray-400 mb-2">
+            <i class="fas fa-phone text-sky-300 mr-2"></i> <a href="tel:06122225152" class="hover:text-white">0612 222
+              5152</a> / <a href="tel:06122226868" class="hover:text-white">0612 222 6868</a>
+          </p>
+                    <p class="text-xs text-gray-300 mb-3 leading-relaxed">
+            <strong class="text-white">Operating Schedule:</strong><br>
+            Monday &ndash; Saturday: <strong class="text-white">7:00 AM &ndash; 9:00 PM</strong><br>
+            <span class="text-[11px] text-sky-200">(Last sample collection accepted at 8:00 PM)</span><br>
+            Sunday: <strong class="text-white">7:00 AM &ndash; 6:00 PM</strong><br>
+            <span class="text-[11px] text-sky-200">(Last sample collection accepted at 5:00 PM)</span>
+          </p>
+          <p class="text-xs text-gray-400 mb-2">
+            <i class="fa-brands fa-whatsapp text-emerald-400 mr-2"></i> <a href="https://wa.me/917481955502?text=Hello%20Sen%20Diagnostics%2C%20I%20would%20like%20assistance%20with%20diagnostic%20tests%20or%20home%20collection."
+              target="_blank" rel="noopener noreferrer"
+              class="hover:text-white">+91 74819 55502</a>
+          </p>
+          <p class="text-xs text-gray-400 mb-4">
+            <i class="fas fa-envelope text-sky-400 mr-2"></i> ask@senlabs.in
+          </p>
+          <div class="flex items-center gap-3 mb-4" aria-label="Follow Sen Diagnostics">
+            <a href="https://www.facebook.com/profile.php?id=61556254943224" target="_blank" rel="noopener noreferrer"
+              aria-label="Sen Diagnostics on Facebook"
+              class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:text-white hover:bg-sky-600 transition-colors">
+              <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.instagram.com/sendiagnostics/" target="_blank" rel="noopener noreferrer"
+              aria-label="Sen Diagnostics on Instagram"
+              class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:text-white hover:bg-pink-600 transition-colors">
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            </a>
+          </div>
+          <button type="button" class="open-holiday-modal btn-hospital-outline text-xs w-full justify-center py-2">
+            <i class="far fa-calendar-alt mr-1"></i> List of Holidays 2027
+          </button>
+        </div>
+
+      </div>
+
+      <div class="pt-6 border-t border-[#1E4785] space-y-3 text-xs text-gray-400">
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-3">
+          <div>Copyright &copy; 2024 <strong>Sen Diagnostics Private Limited</strong>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2 text-sky-300">
+            <a href="contact-us.html#privacy-policy" class="hover:text-white">Privacy policy</a> &middot;
+            <a href="contact-us.html#terms-of-use" class="hover:text-white">Terms of use</a> &middot;
+            <a href="contact-us.html" class="hover:text-white">Contact us</a> &middot;
+            <a href="about.html#accreditation-scope" class="hover:text-white">Accreditation scope</a> &middot;
+            <a href="contact-us.html#feedback-grievances" class="hover:text-white">Feedback and grievances</a>
+          </div>
+        </div>
+        <p class="text-[11px] text-gray-500 text-center sm:text-left leading-relaxed">
+          Website information is general and may be updated periodically. Test preparation, availability, reporting time
+          and charges should be confirmed when arranging collection. Personal medical decisions should be made in
+          consultation with a qualified medical practitioner.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: BOOKING -->
+  <div class="hospital-modal-backdrop" id="booking-modal">
+    <div class="hospital-modal-card">
+      <div class="hospital-modal-head">
+        <h3 class="text-xl font-bold text-[#102C58]">Book Diagnostic Investigation</h3>
+        <button class="modal-close-round" id="close-booking-modal" aria-label="Close modal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="p-6 sm:p-8">
+        <form id="booking-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Selected Test / Package</label>
+            <input type="text" id="book-test-name"
+              class="w-full px-4 py-2.5 border border-gray-300 rounded-xl bg-gray-50 text-[#102C58] font-semibold"
+              readonly>
+            <div class="flex justify-between items-center mt-1 text-xs">
+              <span class="text-gray-500">Standard Tariff:</span>
+              <span id="book-price-display" class="font-bold text-sky-700 text-base">₹4,800</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Patient Name *</label>
+              <input type="text" id="book-patient-name"
+                class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:border-sky-600 outline-none"
+                placeholder="Full Name" required>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Mobile Number *</label>
+              <input type="tel" id="book-patient-phone"
+                class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:border-sky-600 outline-none"
+                placeholder="10-digit number" required>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Preferred Date</label>
+              <input type="date" id="book-date"
+                class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:border-sky-600 outline-none" required>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Time Slot</label>
+              <select id="book-slot"
+                class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:border-sky-600 outline-none">
+                <option value="07:00 AM - 09:00 AM (Fasting)">Morning 07:00 AM - 09:00 AM (Fasting)</option>
+                <option value="09:00 AM - 11:30 AM">Morning 09:00 AM - 11:30 AM</option>
+                <option value="12:00 PM - 03:00 PM">Afternoon 12:00 PM - 03:00 PM</option>
+                <option value="04:00 PM - 07:00 PM">Evening 04:00 PM - 07:00 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase mb-1.5">Collection Type</label>
+            <div class="flex gap-4 text-sm">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="collection-type" value="home" checked class="text-sky-600"> Home Sample
+                Collection
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="collection-type" value="lab" class="text-sky-600"> Budh Marg Central Lab Visit
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Address in Patna</label>
+            <textarea id="book-address" rows="2"
+              class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:border-sky-600 outline-none text-sm"
+              placeholder="Street, landmark, colony, Patna"></textarea>
+          </div>
+
+          <button type="submit" class="sen-btn-mail-submit w-full justify-center py-3 text-base">
+            <i class="fas fa-envelope mr-1.5"></i> Confirm &amp; Send via Email (ask@senlabs.in &amp; Patient)
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: HOLIDAYS -->
+  <div class="hospital-modal-backdrop" id="holiday-modal">
+    <div class="hospital-modal-card max-w-2xl">
+      <div class="hospital-modal-head">
+        <h3 class="text-xl font-bold text-[#102C58]">List of Holidays 2027</h3>
+        <button class="modal-close-round" id="close-holiday-modal" aria-label="Close modal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="p-6">
+        <p class="text-xs text-gray-500 mb-4">Official declared laboratory holiday schedule for Central Facility &amp;
+          Collection points across Patna:</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="bg-gray-100 text-gray-700 uppercase font-bold border-b border-gray-200">
+                <th class="py-2.5 px-3">#</th>
+                <th class="py-2.5 px-3">Date</th>
+                <th class="py-2.5 px-3">Day</th>
+                <th class="py-2.5 px-3">Holiday / Occasion</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+              <tr>
+                <td class="py-2.5 px-3 font-bold">1</td>
+                <td class="py-2.5 px-3">26th January 2027</td>
+                <td class="py-2.5 px-3">Tuesday</td>
+                <td class="py-2.5 px-3">Republic Day</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold">2</td>
+                <td class="py-2.5 px-3">22nd March 2027</td>
+                <td class="py-2.5 px-3">Monday</td>
+                <td class="py-2.5 px-3">Holi</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold"></td>
+                <td class="py-2.5 px-3">23rd March 2027</td>
+                <td class="py-2.5 px-3">Tuesday</td>
+                <td class="py-2.5 px-3">Holi</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold"></td>
+                <td class="py-2.5 px-3">24th March 2027</td>
+                <td class="py-2.5 px-3">Wednesday</td>
+                <td class="py-2.5 px-3">Annual Maintenance</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold">3</td>
+                <td class="py-2.5 px-3">15th August 2027</td>
+                <td class="py-2.5 px-3">Sunday</td>
+                <td class="py-2.5 px-3">Independence Day</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold">4</td>
+                <td class="py-2.5 px-3">6th October 2027</td>
+                <td class="py-2.5 px-3">Wednesday</td>
+                <td class="py-2.5 px-3">Durga Puja</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold"></td>
+                <td class="py-2.5 px-3">7th October 2027</td>
+                <td class="py-2.5 px-3">Thursday</td>
+                <td class="py-2.5 px-3">Durga Puja</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold"></td>
+                <td class="py-2.5 px-3">8th October 2027</td>
+                <td class="py-2.5 px-3">Friday</td>
+                <td class="py-2.5 px-3">Durga Puja</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold"></td>
+                <td class="py-2.5 px-3">9th October 2027</td>
+                <td class="py-2.5 px-3">Saturday</td>
+                <td class="py-2.5 px-3">Dussehra / Durga Puja</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold">5</td>
+                <td class="py-2.5 px-3">29th October 2027</td>
+                <td class="py-2.5 px-3">Friday</td>
+                <td class="py-2.5 px-3">Diwali</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold">6</td>
+                <td class="py-2.5 px-3">4th November 2027</td>
+                <td class="py-2.5 px-3">Thursday</td>
+                <td class="py-2.5 px-3">Chhath Puja</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold"></td>
+                <td class="py-2.5 px-3">5th November 2027</td>
+                <td class="py-2.5 px-3">Friday</td>
+                <td class="py-2.5 px-3">Chhath Puja</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE BOTTOM STICKY QUICK-ACTION BAR -->
+  <aside class="mobile-sticky-action-bar" aria-label="Mobile Quick Actions">
+    <div class="mobile-action-bar-inner">
+      <a href="tel:+917481953528" class="mobile-action-tab" aria-label="Call Hospital">
+        <div class="mobile-tab-icon-wrap">
+          <i class="fas fa-phone-alt text-sky-600"></i>
+        </div>
+        <span class="mobile-tab-label">Call Lab</span>
+      </a>
+      <a href="https://wa.me/917481955502?text=Hello%20Sen%20Diagnostics%2C%20I%20would%20like%20assistance%20on%20WhatsApp." target="_blank" rel="noopener noreferrer"
+        class="mobile-action-tab" aria-label="Chat on WhatsApp">
+        <div class="mobile-tab-icon-wrap">
+          <i class="fab fa-whatsapp text-emerald-500"></i>
+        </div>
+        <span class="mobile-tab-label">WhatsApp</span>
+      </a>
+      <button type="button" onclick="openBookingModal('Home Collection Request', 0)" class="mobile-action-btn-primary"
+        aria-label="Book Home Visit">
+        <span class="pulse-ring"></span>
+        <i class="fas fa-calendar-check text-sm"></i>
+        <span>Book Visit</span>
+      </button>
+      <a href="packages.html" class="mobile-action-tab" aria-label="View Health Packages">
+        <div class="mobile-tab-icon-wrap">
+          <i class="fas fa-box-medical text-[#157CBF]"></i>
+        </div>
+        <span class="mobile-tab-label">Packages</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- FLOATING WHATSAPP CTA -->
+  <a href="https://wa.me/917481955502?text=Hello%20Sen%20Diagnostics%2C%20I%20would%20like%20to%20book%20a%20diagnostic%20test%20or%20home%20collection." target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-float flex items-center justify-center bg-[#25D366] hover:bg-[#1EBE5D] text-white rounded-full shadow-2xl transition-all hover:scale-110 active:scale-95 z-50"
+    aria-label="Chat with Sen Diagnostics on WhatsApp">
+    <i class="fab fa-whatsapp text-3xl"></i>
+  </a>
+
+  <!-- FULLSCREEN HD PHOTO MODAL -->
+  <div id="activityPhotoModal"
+    class="fixed inset-0 z-[10060] bg-[#102C58]/90 backdrop-blur-md flex items-center justify-center p-4 opacity-0 invisible pointer-events-none"
+    style="-webkit-backdrop-filter: blur(12px);">
+    <div class="relative max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-[#B8E1FA]">
+      <button type="button" onclick="closePhotoModal()"
+        class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-[#157CBF] hover:bg-[#106399] text-white flex items-center justify-center shadow-lg transition"
+        aria-label="Close photo zoom">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="bg-[#102C58] flex items-center justify-center max-h-[72vh] overflow-hidden">
+        <img id="activityModalImg" src="" alt="" class="max-h-[72vh] w-auto object-contain">
+      </div>
+      <div class="p-5 sm:p-6 bg-white">
+        <h4 id="activityModalTitle" class="text-lg font-extrabold text-[#102C58] font-serif mb-1"></h4>
+        <p id="activityModalDesc" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="js/main.js?v=20261250"></script>
+  <script>
+    const heroPhrase = "Ab Lab Report Samajhna Hua Aasan — Har video ke neeche report, awareness aur health insights dekhein.";
+
+    const activityScripts = {
+      1: {
+        title: "Sen Easy Explain: Ab Report Samajhna Hua Aasan",
+        body: "Aapki lab report mein sirf aankde nahi hote — har result aapki sehat ki zaroori jaankari deta hai. Is video mein dekhein kaise Sen Easy Explain mobile app par Hemoglobin aur normal ranges ko bilkul aasan bhasha mein samjhata hai."
+      },
+      2: {
+        title: "Doctor-Curated Patient Education & Awareness",
+        body: "Yeh patient awareness videos trained medical professionals dwara taiyar kiye gaye hain taaki report ke saath aapko sahi swasthya jaankari mile. Dhyan rahe: yeh video guidance doctor ki clinical salah ka vikalp nahi balki aapki samajh ko behtar banane ke liye hai."
+      },
+      3: {
+        title: "Possible Causes, Health Impact & Clear Next Steps",
+        body: "Agar routine blood test mein koi value normal range se kam ya zyada aaye, toh ghabrayein nahi. Sen Easy Explain aapko sambhavit kaaran, health par prabhav (impact) aur aage ke sahi follow-up steps saral Hindi-English mein batata hai."
+      },
+      4: {
+        title: "Bihar's First Hi-Tech Beckman Coulter DxC 500i at Sen Diagnostics",
+        body: "Patna ke Budh Marg (Opp. ISKCON Temple) sthit Sen Diagnostics mein ab Bihar ka pehla advanced Beckman Coulter DxC 500i Clinical Chemistry & Immunoassay Analyzer install ho chuka hai. 1965 se vishwas ke saath yeh automated system blood testing ko aur tez, standardized aur ultra-accurate banata hai."
+      },
+      5: {
+        title: "Important Notice: Lab & Last Sample Collection Timings",
+        body: "1 November 2026 se Sen Diagnostics ka updated lab schedule laagu hai: Monday se Saturday subah 7:00 AM se raat 9:00 PM tak (last sample collection raat 8:00 PM), aur Sunday ko subah 7:00 AM se shaam 6:00 PM tak (last sample collection shaam 5:00 PM)."
+      },
+      6: {
+        title: "USA-Imported DxC 500i Launch & Complete Lab Automation Tour",
+        body: "Is launch tour mein dekhein Patna mein USA-engineered Beckman Coulter DxC 500i ka grand installation — saath hi DxH 900, Sysmex XN-550 aur iCHROMA-II systems jo Clinical Chemistry aur Immunoassay tests ko barcoded tracking aur high precision ke saath process karte hain."
+      }
+    };
+
+    const activeTimers = new Map();
+
+    function clearTimerKey(key) {
+      const id = activeTimers.get(key);
+      if (id) {
+        clearTimeout(id);
+        activeTimers.delete(key);
+      }
+    }
+
+    function typeText(el, cursorEl, text, speed, key, onDone) {
+      clearTimerKey(key);
+      if (!el) return;
+      el.textContent = "";
+      if (cursorEl) {
+        cursorEl.style.display = "inline-block";
+        cursorEl.classList.remove("done");
+      }
+      let idx = 0;
+      function step() {
+        idx++;
+        el.textContent = text.slice(0, idx);
+        if (idx < text.length) {
+          const timer = setTimeout(step, speed);
+          activeTimers.set(key, timer);
+        } else {
+          if (cursorEl) cursorEl.classList.add("done");
+          if (typeof onDone === "function") onDone();
+        }
+      }
+      const startTimer = setTimeout(step, speed);
+      activeTimers.set(key, startTimer);
+    }
+
+    function runHeroTypewriter() {
+      const heroEl = document.getElementById("hero-typewriter-text");
+      const heroCursor = heroEl ? heroEl.nextElementSibling : null;
+      typeText(heroEl, heroCursor, heroPhrase, 24, "hero");
+    }
+
+    function replayCardTypewriter(index, initialDelay = 0) {
+      const data = activityScripts[index];
+      if (!data) return;
+      const titleEl = document.getElementById(`tw-title-${index}`);
+      const titleCursor = document.getElementById(`tw-title-cursor-${index}`);
+      const bodyEl = document.getElementById(`tw-body-${index}`);
+      const bodyCursor = document.getElementById(`tw-body-cursor-${index}`);
+
+      clearTimerKey(`delay-${index}`);
+      clearTimerKey(`title-${index}`);
+      clearTimerKey(`body-${index}`);
+
+      if (titleEl) titleEl.textContent = "";
+      if (bodyEl) bodyEl.textContent = "";
+      if (titleCursor) titleCursor.style.display = "inline-block";
+      if (bodyCursor) bodyCursor.style.display = "none";
+
+      const t = setTimeout(() => {
+        typeText(titleEl, titleCursor, data.title, 26, `title-${index}`, () => {
+          if (titleCursor) titleCursor.style.display = "none";
+          typeText(bodyEl, bodyCursor, data.body, 15, `body-${index}`);
+        });
+      }, initialDelay);
+      activeTimers.set(`delay-${index}`, t);
+    }
+
+    function replayAllTypewriters() {
+      runHeroTypewriter();
+      replayCardTypewriter(1, 150);
+      replayCardTypewriter(2, 400);
+      replayCardTypewriter(3, 650);
+      replayCardTypewriter(4, 900);
+      replayCardTypewriter(5, 1150);
+      replayCardTypewriter(6, 1400);
+      runPhotoTypewriter(currentPhotoIdx);
+    }
+
+    /* ============================================================
+       Interactive 8-Photo Auto-Advancing 1-by-1 Reel + Typewriter
+       ============================================================ */
+    const photoActivities = [
+      {
+        src: "images/activities/camp-01.jpg",
+        category: "Community Outreach",
+        title: "Welcoming Guests at the Mega Free Health Camp 2026",
+        body: "Dr. Indroneel Sen warmly welcoming community leaders and guests at the Dr. Dilip Sen Smriti Mega Health Camp organized in Patna."
+      },
+      {
+        src: "images/activities/camp-02.jpg",
+        category: "Public Health Awareness",
+        title: "TB Mukt Vahini & Community Awareness Desk",
+        body: "Dedicated community awareness desk promoting early tuberculosis screening, treatment adherence, and stigma-free public health support."
+      },
+      {
+        src: "images/activities/camp-03.jpg",
+        category: "Founder Tribute",
+        title: "Floral Tribute to Founder Late Dr. Dilip Sen",
+        body: "Dignitaries paying heartfelt floral tribute to Founder Late Dr. Dilip Sen on his 101st birth anniversary during the Mega Health Camp."
+      },
+      {
+        src: "images/activities/camp-04.jpg",
+        category: "Medical Leadership",
+        title: "Physicians & Community Leaders Together for Public Health",
+        body: "Senior doctors, community elders, and Sen Diagnostics leadership uniting to expand preventive screening and community healthcare access."
+      },
+      {
+        src: "images/activities/camp-05.jpg",
+        category: "Heritage & Community",
+        title: "Family Leadership & Guests at the Health Camp",
+        body: "Sen Diagnostics family leadership alongside special guests celebrating six decades of trusted diagnostic service since 1965."
+      },
+      {
+        src: "images/activities/camp-06.jpg",
+        category: "Mega Health Camp 2026",
+        title: "Inaugural Address at Dr. Dilip Sen Smriti Mega Health Camp",
+        body: "Addressing attendees on preventive healthcare and community wellness at the Free Health Camp held in association with Lions Club of Pataliputra Astha."
+      },
+      {
+        src: "images/activities/camp-07.jpg",
+        category: "101st Birth Anniversary",
+        title: "Honoring the Visionary Legacy of Late Dr. Dilip Sen",
+        body: "Remembering the pioneer of laboratory medicine in Bihar with floral homage prior to the community screening sessions."
+      },
+      {
+        src: "images/activities/camp-08.jpg",
+        category: "Leadership Address",
+        title: "Dr. Indroneel Sen Addressing the Mega Health Camp",
+        body: "Dr. Indroneel Sen sharing Sen Diagnostics' mission of accessible, quality-assured diagnostics and preventive care for every family."
+      },
+      {
+        src: "images/activities/camp-09.jpg",
+        category: "Community Keynote",
+        title: "Collaborative Healthcare & Lions Club Partnership",
+        body: "Highlighting joint community outreach initiatives aimed at early disease detection and public health education across Patna."
+      },
+      {
+        src: "images/activities/camp-10.jpg",
+        category: "Respectful Homage",
+        title: "Paying Respects to Our Founder",
+        body: "Offering prayers and gratitude in memory of Late Dr. Dilip Sen, whose 1965 foundation continues to guide our clinical values."
+      },
+      {
+        src: "images/activities/camp-11.jpg",
+        category: "Felicitation Ceremony",
+        title: "Dr. Dilip Sen Smriti Samman Presentation",
+        body: "Presenting the Dr. Dilip Sen Smriti Samman memento in recognition of dedicated service to community health and social welfare."
+      },
+      {
+        src: "images/activities/camp-12.jpg",
+        category: "Appreciation & Honor",
+        title: "Honoring Distinguished Contributors at the Camp",
+        body: "Sen Diagnostics leadership felicitating guests and volunteers for their active support in organizing the Free Health Camp 2026."
+      },
+      {
+        src: "images/activities/camp-13.jpg",
+        category: "Community Partnership",
+        title: "Recognizing Community Elders & Healthcare Champions",
+        body: "Celebrating collaborative efforts between medical professionals, Lions Club members, and local community leaders."
+      },
+      {
+        src: "images/activities/camp-14.jpg",
+        category: "Health Education",
+        title: "Public Health Awareness & Preventive Screening Session",
+        body: "Engaging the community with practical guidance on regular health checkups, early diagnosis, and healthy living."
+      }
+    ];
+
+    let currentPhotoIdx = 0;
+    let photoAutoPlaying = true;
+    let photoTimer = null;
+    let progressRaf = null;
+    const SLIDE_INTERVAL_MS = 3800;
+
+    function runPhotoTypewriter(idx) {
+      const item = photoActivities[idx];
+      if (!item) return;
+      const tEl = document.getElementById("photo-tw-title");
+      const tCur = document.getElementById("photo-tw-title-cursor");
+      const bEl = document.getElementById("photo-tw-body");
+      const bCur = document.getElementById("photo-tw-body-cursor");
+
+      clearTimerKey("photo-title");
+      clearTimerKey("photo-body");
+      if (tEl) tEl.textContent = "";
+      if (bEl) bEl.textContent = "";
+      if (tCur) tCur.style.display = "inline-block";
+      if (bCur) bCur.style.display = "none";
+
+      typeText(tEl, tCur, item.title, 20, "photo-title", () => {
+        if (tCur) tCur.style.display = "none";
+        typeText(bEl, bCur, item.body, 11, "photo-body");
+      });
+    }
+
+    function startProgressBar() {
+      const bar = document.getElementById("photo-step-progress");
+      if (!bar) return;
+      if (progressRaf) cancelAnimationFrame(progressRaf);
+      bar.style.width = "0%";
+      if (!photoAutoPlaying) return;
+
+      const start = performance.now();
+      function tick(now) {
+        if (!photoAutoPlaying) return;
+        const pct = Math.min(100, ((now - start) / SLIDE_INTERVAL_MS) * 100);
+        bar.style.width = pct + "%";
+        if (pct < 100) {
+          progressRaf = requestAnimationFrame(tick);
+        }
+      }
+      progressRaf = requestAnimationFrame(tick);
+    }
+
+    function scheduleNextPhoto() {
+      if (photoTimer) clearTimeout(photoTimer);
+      if (!photoAutoPlaying) return;
+      startProgressBar();
+      photoTimer = setTimeout(() => {
+        selectPhotoSlide((currentPhotoIdx + 1) % photoActivities.length);
+      }, SLIDE_INTERVAL_MS);
+    }
+
+    function selectPhotoSlide(idx) {
+      currentPhotoIdx = ((idx % photoActivities.length) + photoActivities.length) % photoActivities.length;
+      const item = photoActivities[currentPhotoIdx];
+      const nextIdx = (currentPhotoIdx + 1) % photoActivities.length;
+      const nextItem = photoActivities[nextIdx];
+
+      const stageImg = document.getElementById("photo-stage-img");
+      const stageBg = document.getElementById("photo-stage-bg");
+      const badgeEl = document.getElementById("photo-step-badge");
+      const catEl = document.getElementById("photo-category-pill");
+      const counterEl = document.getElementById("photo-counter-text");
+      const nextThumb = document.getElementById("photo-next-thumb");
+      const nextTitle = document.getElementById("photo-next-title");
+
+      if (stageBg) stageBg.src = item.src;
+      if (stageImg) {
+        stageImg.classList.remove("is-stepping");
+        void stageImg.offsetWidth;
+        stageImg.src = item.src;
+        stageImg.alt = item.title;
+        stageImg.classList.add("is-stepping");
+      }
+
+      const numStr = String(currentPhotoIdx + 1).padStart(2, "0");
+      const totalStr = String(photoActivities.length).padStart(2, "0");
+      if (badgeEl) badgeEl.innerHTML = `Photo ${numStr} / ${totalStr} &bull; Live Reel`;
+      if (catEl) catEl.innerHTML = `<i class="fas fa-camera-retro mr-1"></i> ${item.category}`;
+      if (counterEl) counterEl.textContent = `${numStr} of ${totalStr}`;
+      if (nextThumb) nextThumb.src = nextItem.src;
+      if (nextTitle) nextTitle.textContent = nextItem.title;
+
+      document.querySelectorAll(".photo-thumb-card").forEach((thumb, i) => {
+        thumb.classList.toggle("is-active", i === currentPhotoIdx);
+      });
+
+      runPhotoTypewriter(currentPhotoIdx);
+      scheduleNextPhoto();
+    }
+
+    function stepPhotoReel(delta) {
+      selectPhotoSlide(currentPhotoIdx + delta);
+    }
+
+    function togglePhotoReel() {
+      photoAutoPlaying = !photoAutoPlaying;
+      const btn = document.getElementById("photo-play-toggle");
+      if (btn) {
+        btn.innerHTML = photoAutoPlaying
+          ? '<i class="fas fa-pause"></i> <span>Pause Auto-Slide</span>'
+          : '<i class="fas fa-play"></i> <span>Resume Auto-Slide</span>';
+      }
+      if (photoAutoPlaying) {
+        scheduleNextPhoto();
+      } else {
+        if (photoTimer) clearTimeout(photoTimer);
+        if (progressRaf) cancelAnimationFrame(progressRaf);
+        const bar = document.getElementById("photo-step-progress");
+        if (bar) bar.style.width = "0%";
+      }
+    }
+
+    function openCurrentPhotoModal() {
+      const item = photoActivities[currentPhotoIdx];
+      const modal = document.getElementById("activityPhotoModal");
+      if (!item || !modal) return;
+      document.getElementById("activityModalImg").src = item.src;
+      document.getElementById("activityModalTitle").textContent = item.title;
+      document.getElementById("activityModalDesc").textContent = item.body;
+      modal.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closePhotoModal() {
+      const modal = document.getElementById("activityPhotoModal");
+      if (!modal) return;
+      modal.classList.remove("active");
+      document.body.style.overflow = "";
+    }
+
+    // Highlight active video card when playing & smoothly pause others
+    document.addEventListener("DOMContentLoaded", () => {
+      replayAllTypewriters();
+      selectPhotoSlide(0);
+
+      const stage = document.getElementById("photo-stage-viewport");
+      if (stage) {
+        let touchStartX = 0;
+        stage.addEventListener("touchstart", (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        stage.addEventListener("touchend", (e) => {
+          const dx = e.changedTouches[0].screenX - touchStartX;
+          if (Math.abs(dx) > 40) stepPhotoReel(dx < 0 ? 1 : -1);
+        }, { passive: true });
+      }
+
+      const photoModal = document.getElementById("activityPhotoModal");
+      if (photoModal) {
+        photoModal.addEventListener("click", (e) => {
+          if (e.target === photoModal) closePhotoModal();
+        });
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closePhotoModal();
+      });
+
+      const videos = document.querySelectorAll(".activity-video-frame video");
+      videos.forEach((vid) => {
+        const card = vid.closest(".activity-card-shell");
+        vid.addEventListener("play", () => {
+          videos.forEach((other) => {
+            if (other !== vid && !other.paused) {
+              other.pause();
+            }
+          });
+          if (card) card.classList.add("is-playing");
+        });
+        vid.addEventListener("pause", () => {
+          if (card) card.classList.remove("is-playing");
+        });
+        vid.addEventListener("ended", () => {
+          if (card) card.classList.remove("is-playing");
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>
