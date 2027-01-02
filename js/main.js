@@ -904,7 +904,7 @@ function attachSenTestPicker(options) {
 
   function renderChips() {
     if (selectedItems.length === 0) {
-      chipsEl.innerHTML = `<span class="sen-picker-hint"><i class="fas fa-info-circle text-[#157CBF]"></i> Search &amp; select one or more tests/packages from all ${catalog.length} tests below</span>`;
+      chipsEl.innerHTML = `<span class="sen-picker-hint"><i class="fas fa-info-circle text-[#157CBF]"></i> Final bill amount are subject to confirmation at the time of Registration</span>`;
       return;
     }
     chipsEl.innerHTML = selectedItems.map((it, idx) => `
